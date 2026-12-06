@@ -1,0 +1,12 @@
+# Python 3.10 atau 3.11 disarankan (PyRadiomics sering gagal diinstal di Python 3.12+)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+joblib>=1.3
+tqdm>=4.65
+pillow>=10.0
+datasets>=2.18
+SimpleITK>=2.3
+pyradiomics>=3.0.1
