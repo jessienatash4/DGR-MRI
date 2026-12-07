@@ -1,0 +1,485 @@
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+ 90%|███████████████████████████████████████████████▋     | 180/200 [28:01<04:49, 14.46s/it]D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+100%|█████████████████████████████████████████████████████| 200/200 [31:26<00:00,  9.43s/it]
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\glioma-grading-main\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
