@@ -1,0 +1,1 @@
+Model enet: AUC observed = 0.965 | AUC null: rata-rata 0.493, SD 0.034, rentang 0.402-0.593 | p < 0.0050 (batas resolusi 200 permutasi; tidak ada AUC acak >= observed)

@@ -1,0 +1,14 @@
+Baris fitur identik persis: 0
+Jarak tetangga terdekat: median=10.80, minimum=6.56
+
+10 pasangan paling mirip (jarak kecil + usia/jenis kelamin sama = curiga follow-up yang lolos):
+  UCSF-PDGM-0209 vs UCSF-PDGM-0410 | jarak=6.56 | usia 61/49 | sex 0/1 | grade 4/4
+  UCSF-PDGM-0328 vs UCSF-PDGM-0362 | jarak=7.51 | usia 54/75 | sex 1/0 | grade 4/4
+  UCSF-PDGM-0162 vs UCSF-PDGM-0460 | jarak=7.72 | usia 33/33 | sex 1/0 | grade 4/4
+  UCSF-PDGM-0523 vs UCSF-PDGM-0410 | jarak=7.72 | usia 65/49 | sex 0/1 | grade 4/4
+  UCSF-PDGM-0535 vs UCSF-PDGM-0407 | jarak=7.81 | usia 19/42 | sex 1/1 | grade 3/4
+  UCSF-PDGM-0520 vs UCSF-PDGM-0452 | jarak=8.00 | usia 70/76 | sex 1/1 | grade 4/4
+  UCSF-PDGM-0457 vs UCSF-PDGM-0405 | jarak=8.00 | usia 61/45 | sex 1/1 | grade 4/4
+  UCSF-PDGM-0169 vs UCSF-PDGM-0183 | jarak=8.05 | usia 79/76 | sex 1/0 | grade 4/4
+  UCSF-PDGM-0327 vs UCSF-PDGM-0267 | jarak=8.06 | usia 57/45 | sex 1/1 | grade 2/2
+  UCSF-PDGM-0281 vs UCSF-PDGM-0272 | jarak=8.20 | usia 46/35 | sex 1/1 | grade 2/3

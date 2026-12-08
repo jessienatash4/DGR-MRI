@@ -1,0 +1,495 @@
+volume_id,patient_id,y,grade,tumor_type,idh,age,sex_male,tumor_voxels
+UCSF-PDGM-0004,P0004,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,41919
+UCSF-PDGM-0005,P0005,1,4,"Glioblastoma, IDH-wildtype",wildtype,80,0,28419
+UCSF-PDGM-0007,P0007,1,4,"Glioblastoma, IDH-wildtype",wildtype,70,1,225535
+UCSF-PDGM-0008,P0008,1,4,"Glioblastoma, IDH-wildtype",wildtype,70,1,168611
+UCSF-PDGM-0009,P0009,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,119424
+UCSF-PDGM-0010,P0010,1,4,"Glioblastoma, IDH-wildtype",wildtype,39,1,117717
+UCSF-PDGM-0011,P0011,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,110080
+UCSF-PDGM-0012,P0012,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,0,181143
+UCSF-PDGM-0013,P0013,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,104443
+UCSF-PDGM-0014,P0014,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,0,190594
+UCSF-PDGM-0015,P0015,1,4,"Glioblastoma, IDH-wildtype",wildtype,50,1,89260
+UCSF-PDGM-0016,P0016,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,0,100486
+UCSF-PDGM-0017,P0017,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,1,99239
+UCSF-PDGM-0018,P0018,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,1,18821
+UCSF-PDGM-0019,P0019,1,4,"Glioblastoma, IDH-wildtype",wildtype,50,0,58651
+UCSF-PDGM-0020,P0020,1,4,"Glioblastoma, IDH-wildtype",wildtype,49,1,88373
+UCSF-PDGM-0021,P0021,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),41,1,77413
+UCSF-PDGM-0022,P0022,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,0,122737
+UCSF-PDGM-0023,P0023,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,0,38022
+UCSF-PDGM-0024,P0024,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,1,74301
+UCSF-PDGM-0025,P0025,1,4,"Glioblastoma, IDH-wildtype",wildtype,34,1,162400
+UCSF-PDGM-0026,P0026,1,4,"Glioblastoma, IDH-wildtype",wildtype,83,0,66552
+UCSF-PDGM-0027,P0027,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,74546
+UCSF-PDGM-0029,P0029,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,66111
+UCSF-PDGM-0030,P0030,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,66169
+UCSF-PDGM-0031,P0031,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),40,0,108956
+UCSF-PDGM-0032,P0032,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,0,73145
+UCSF-PDGM-0033,P0033,1,4,"Glioblastoma, IDH-wildtype",wildtype,37,1,156721
+UCSF-PDGM-0034,P0034,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,1,125245
+UCSF-PDGM-0035,P0035,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,139424
+UCSF-PDGM-0036,P0036,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,30557
+UCSF-PDGM-0037,P0037,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,1,68098
+UCSF-PDGM-0038,P0038,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,213370
+UCSF-PDGM-0039,P0039,1,4,"Glioblastoma, IDH-wildtype",wildtype,53,1,101451
+UCSF-PDGM-0040,P0040,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,118588
+UCSF-PDGM-0041,P0041,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,219981
+UCSF-PDGM-0042,P0042,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,1,16636
+UCSF-PDGM-0043,P0043,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,27410
+UCSF-PDGM-0044,P0044,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),38,1,119934
+UCSF-PDGM-0045,P0045,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),32,1,98719
+UCSF-PDGM-0046,P0046,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,117996
+UCSF-PDGM-0047,P0047,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,1,41336
+UCSF-PDGM-0048,P0048,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,1,71556
+UCSF-PDGM-0049,P0049,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,94802
+UCSF-PDGM-0050,P0050,1,4,"Glioblastoma, IDH-wildtype",wildtype,37,1,84681
+UCSF-PDGM-0053,P0053,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,0,160203
+UCSF-PDGM-0055,P0055,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,0,70184
+UCSF-PDGM-0056,P0056,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,0,28414
+UCSF-PDGM-0057,P0057,1,4,"Glioblastoma, IDH-wildtype",wildtype,38,1,57305
+UCSF-PDGM-0058,P0058,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,0,107546
+UCSF-PDGM-0059,P0059,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,157005
+UCSF-PDGM-0061,P0061,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),46,0,263809
+UCSF-PDGM-0063,P0063,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,1,212996
+UCSF-PDGM-0064,P0064,1,4,"Glioblastoma, IDH-wildtype",wildtype,49,1,43105
+UCSF-PDGM-0065,P0065,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,236428
+UCSF-PDGM-0066,P0066,1,4,"Glioblastoma, IDH-wildtype",wildtype,38,0,3745
+UCSF-PDGM-0067,P0067,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,181624
+UCSF-PDGM-0068,P0068,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,1,74256
+UCSF-PDGM-0069,P0069,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,1,46700
+UCSF-PDGM-0070,P0070,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,164216
+UCSF-PDGM-0071,P0071,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,0,81968
+UCSF-PDGM-0072,P0072,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,63623
+UCSF-PDGM-0073,P0073,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),54,0,116769
+UCSF-PDGM-0074,P0074,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,67070
+UCSF-PDGM-0075,P0075,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,19464
+UCSF-PDGM-0076,P0076,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,1,94014
+UCSF-PDGM-0077,P0077,1,4,"Glioblastoma, IDH-wildtype",wildtype,84,1,197218
+UCSF-PDGM-0078,P0078,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,0,51843
+UCSF-PDGM-0079,P0079,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,0,79806
+UCSF-PDGM-0080,P0080,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,0,38714
+UCSF-PDGM-0082,P0082,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,129102
+UCSF-PDGM-0083,P0083,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,15139
+UCSF-PDGM-0084,P0084,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,34190
+UCSF-PDGM-0085,P0085,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,1,99385
+UCSF-PDGM-0086,P0086,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,0,35086
+UCSF-PDGM-0087,P0087,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,1,92002
+UCSF-PDGM-0088,P0088,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,0,18462
+UCSF-PDGM-0089,P0089,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,25,1,321345
+UCSF-PDGM-0090,P0090,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,240373
+UCSF-PDGM-0091,P0091,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,1,14251
+UCSF-PDGM-0092,P0092,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,0,27453
+UCSF-PDGM-0093,P0093,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,1,59921
+UCSF-PDGM-0094,P0094,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,189033
+UCSF-PDGM-0095,P0095,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,33792
+UCSF-PDGM-0096,P0096,1,4,"Glioblastoma, IDH-wildtype",wildtype,46,1,122378
+UCSF-PDGM-0097,P0097,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,0,112949
+UCSF-PDGM-0099,P0099,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,21245
+UCSF-PDGM-0101,P0101,1,4,"Glioblastoma, IDH-wildtype",wildtype,50,1,97635
+UCSF-PDGM-0102,P0102,1,4,"Glioblastoma, IDH-wildtype",wildtype,45,1,13373
+UCSF-PDGM-0103,P0103,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,1,119315
+UCSF-PDGM-0104,P0104,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,131650
+UCSF-PDGM-0105,P0105,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,77476
+UCSF-PDGM-0106,P0106,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,0,38358
+UCSF-PDGM-0107,P0107,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,81558
+UCSF-PDGM-0108,P0108,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),29,1,163810
+UCSF-PDGM-0109,P0109,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,1,24738
+UCSF-PDGM-0111,P0111,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,142997
+UCSF-PDGM-0112,P0112,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,1,101426
+UCSF-PDGM-0113,P0113,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,88735
+UCSF-PDGM-0114,P0114,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,0,124308
+UCSF-PDGM-0115,P0115,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,1,52580
+UCSF-PDGM-0116,P0116,1,4,"Glioblastoma, IDH-wildtype",wildtype,37,0,137911
+UCSF-PDGM-0118,P0118,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,83944
+UCSF-PDGM-0119,P0119,1,4,"Astrocytoma, IDH-mutant",mutated (NOS),49,1,124783
+UCSF-PDGM-0121,P0121,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,1,41800
+UCSF-PDGM-0122,P0122,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,77859
+UCSF-PDGM-0123,P0123,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,205647
+UCSF-PDGM-0124,P0124,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,17,1,8224
+UCSF-PDGM-0126,P0126,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,142604
+UCSF-PDGM-0127,P0127,1,4,"Glioblastoma, IDH-wildtype",wildtype,53,1,224828
+UCSF-PDGM-0128,P0128,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,90377
+UCSF-PDGM-0129,P0129,1,4,"Glioblastoma, IDH-wildtype",wildtype,47,1,46997
+UCSF-PDGM-0130,P0130,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,55142
+UCSF-PDGM-0131,P0131,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,1,33760
+UCSF-PDGM-0132,P0132,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132C,29,1,95198
+UCSF-PDGM-0133,P0133,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,0,148597
+UCSF-PDGM-0134,P0134,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,1,95547
+UCSF-PDGM-0135,P0135,1,4,"Glioblastoma, IDH-wildtype",wildtype,36,0,107095
+UCSF-PDGM-0136,P0136,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,196605
+UCSF-PDGM-0137,P0137,1,4,"Glioblastoma, IDH-wildtype",wildtype,53,1,99834
+UCSF-PDGM-0139,P0139,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,138631
+UCSF-PDGM-0140,P0140,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,1,142355
+UCSF-PDGM-0141,P0141,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,152179
+UCSF-PDGM-0142,P0142,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,150699
+UCSF-PDGM-0143,P0143,1,4,"Glioblastoma, IDH-wildtype",wildtype,81,1,146010
+UCSF-PDGM-0144,P0144,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,158833
+UCSF-PDGM-0145,P0145,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,148267
+UCSF-PDGM-0146,P0146,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,120263
+UCSF-PDGM-0147,P0147,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,58,1,169057
+UCSF-PDGM-0148,P0148,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,0,34451
+UCSF-PDGM-0149,P0149,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,12993
+UCSF-PDGM-0150,P0150,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,1,88284
+UCSF-PDGM-0151,P0151,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,0,161571
+UCSF-PDGM-0152,P0152,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,53638
+UCSF-PDGM-0153,P0153,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,78840
+UCSF-PDGM-0154,P0154,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,1,26736
+UCSF-PDGM-0155,P0155,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,0,104577
+UCSF-PDGM-0156,P0156,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132C,27,0,107860
+UCSF-PDGM-0157,P0157,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,0,86824
+UCSF-PDGM-0158,P0158,1,4,"Glioblastoma, IDH-wildtype",wildtype,83,0,172508
+UCSF-PDGM-0159,P0159,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,174946
+UCSF-PDGM-0160,P0160,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,0,43112
+UCSF-PDGM-0161,P0161,1,4,"Glioblastoma, IDH-wildtype",wildtype,29,1,158539
+UCSF-PDGM-0162,P0162,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132C,33,1,120390
+UCSF-PDGM-0163,P0163,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,1,81746
+UCSF-PDGM-0164,P0164,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,56315
+UCSF-PDGM-0165,P0165,1,4,"Glioblastoma, IDH-wildtype",wildtype,70,1,29910
+UCSF-PDGM-0166,P0166,1,4,"Glioblastoma, IDH-wildtype",wildtype,49,0,101318
+UCSF-PDGM-0167,P0167,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,104795
+UCSF-PDGM-0168,P0168,1,4,"Glioblastoma, IDH-wildtype",wildtype,49,1,76259
+UCSF-PDGM-0169,P0169,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,1,118042
+UCSF-PDGM-0170,P0170,1,4,"Glioblastoma, IDH-wildtype",wildtype,42,1,93399
+UCSF-PDGM-0172,P0172,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,0,197774
+UCSF-PDGM-0173,P0173,1,4,"Glioblastoma, IDH-wildtype",wildtype,80,1,110130
+UCSF-PDGM-0174,P0174,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,26,1,226720
+UCSF-PDGM-0176,P0176,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,0,54373
+UCSF-PDGM-0178,P0178,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,0,163802
+UCSF-PDGM-0179,P0179,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,1,80450
+UCSF-PDGM-0180,P0180,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,73286
+UCSF-PDGM-0182,P0182,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,88554
+UCSF-PDGM-0183,P0183,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,0,79757
+UCSF-PDGM-0184,P0184,1,4,"Glioblastoma, IDH-wildtype",wildtype,59,0,41030
+UCSF-PDGM-0185,P0185,1,4,"Glioblastoma, IDH-wildtype",wildtype,35,1,162816
+UCSF-PDGM-0186,P0186,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,189258
+UCSF-PDGM-0187,P0187,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,0,194150
+UCSF-PDGM-0188,P0188,1,4,"Glioblastoma, IDH-wildtype",wildtype,46,1,182435
+UCSF-PDGM-0189,P0189,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,30840
+UCSF-PDGM-0190,P0190,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,39,0,55808
+UCSF-PDGM-0191,P0191,1,4,"Glioblastoma, IDH-wildtype",wildtype,26,0,81208
+UCSF-PDGM-0193,P0193,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,55083
+UCSF-PDGM-0194,P0194,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,0,29563
+UCSF-PDGM-0195,P0195,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,1,100941
+UCSF-PDGM-0196,P0196,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,1,45528
+UCSF-PDGM-0197,P0197,1,4,"Glioblastoma, IDH-wildtype",wildtype,43,1,99920
+UCSF-PDGM-0198,P0198,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,86504
+UCSF-PDGM-0200,P0200,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,45021
+UCSF-PDGM-0201,P0201,1,4,"Glioblastoma, IDH-wildtype",wildtype,46,1,220416
+UCSF-PDGM-0202,P0202,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,1,63558
+UCSF-PDGM-0203,P0203,1,4,"Glioblastoma, IDH-wildtype",wildtype,81,1,12486
+UCSF-PDGM-0204,P0204,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,23993
+UCSF-PDGM-0205,P0205,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,67,0,138409
+UCSF-PDGM-0206,P0206,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,35,1,93030
+UCSF-PDGM-0207,P0207,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,0,140314
+UCSF-PDGM-0208,P0208,1,4,"Glioblastoma, IDH-wildtype",wildtype,73,1,164575
+UCSF-PDGM-0209,P0209,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,0,99302
+UCSF-PDGM-0210,P0210,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,0,60678
+UCSF-PDGM-0212,P0212,1,4,"Glioblastoma, IDH-wildtype",wildtype,86,0,40350
+UCSF-PDGM-0213,P0213,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,1,174350
+UCSF-PDGM-0214,P0214,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,1,85114
+UCSF-PDGM-0215,P0215,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,1,95068
+UCSF-PDGM-0223,P0223,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,1,55818
+UCSF-PDGM-0225,P0225,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,1,193116
+UCSF-PDGM-0227,P0227,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,1,174309
+UCSF-PDGM-0228,P0228,1,4,"Glioblastoma, IDH-wildtype",wildtype,89,0,44554
+UCSF-PDGM-0229,P0229,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,46230
+UCSF-PDGM-0231,P0231,0,3,"Astrocytoma, IDH-mutant",mutated (NOS),36,0,40315
+UCSF-PDGM-0232,P0232,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,22,1,26009
+UCSF-PDGM-0233,P0233,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,31,0,58503
+UCSF-PDGM-0234,P0234,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132G,30,1,51933
+UCSF-PDGM-0235,P0235,0,2,"Astrocytoma, IDH-mutant",IDH2 p.R172K,34,0,35151
+UCSF-PDGM-0236,P0236,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),35,0,12824
+UCSF-PDGM-0237,P0237,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),42,1,80956
+UCSF-PDGM-0238,P0238,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,24,1,16885
+UCSF-PDGM-0239,P0239,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),57,1,9337
+UCSF-PDGM-0240,P0240,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),26,0,6406
+UCSF-PDGM-0241,P0241,0,3,"Astrocytoma, IDH-mutant",mutated (NOS),30,1,66160
+UCSF-PDGM-0242,P0242,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),37,1,72945
+UCSF-PDGM-0243,P0243,0,3,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),59,1,31446
+UCSF-PDGM-0244,P0244,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),43,0,27606
+UCSF-PDGM-0245,P0245,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132C,34,1,168474
+UCSF-PDGM-0246,P0246,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),46,0,28587
+UCSF-PDGM-0247,P0247,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),26,1,11120
+UCSF-PDGM-0248,P0248,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,46,1,64882
+UCSF-PDGM-0249,P0249,0,3,"Astrocytoma, IDH-wildtype",wildtype,59,1,43872
+UCSF-PDGM-0250,P0250,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),44,1,33615
+UCSF-PDGM-0251,P0251,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,36,1,44707
+UCSF-PDGM-0252,P0252,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132G,35,0,15642
+UCSF-PDGM-0253,P0253,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,25,1,14783
+UCSF-PDGM-0254,P0254,0,3,"Astrocytoma, IDH-wildtype",wildtype,53,0,34203
+UCSF-PDGM-0255,P0255,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),40,0,1875
+UCSF-PDGM-0256,P0256,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,28,0,61305
+UCSF-PDGM-0257,P0257,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,32,1,39599
+UCSF-PDGM-0258,P0258,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),23,1,47570
+UCSF-PDGM-0259,P0259,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),28,1,78180
+UCSF-PDGM-0260,P0260,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),56,0,8544
+UCSF-PDGM-0261,P0261,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),29,0,20418
+UCSF-PDGM-0262,P0262,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132S,44,1,105026
+UCSF-PDGM-0263,P0263,0,3,"Astrocytoma, IDH-wildtype",wildtype,54,1,58973
+UCSF-PDGM-0264,P0264,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),48,0,39057
+UCSF-PDGM-0265,P0265,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),44,0,38744
+UCSF-PDGM-0266,P0266,0,2,"Astrocytoma, IDH-mutant",mutated (NOS),31,1,76810
+UCSF-PDGM-0267,P0267,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),45,1,51697
+UCSF-PDGM-0268,P0268,0,3,"Astrocytoma, IDH-wildtype",wildtype,51,0,40973
+UCSF-PDGM-0269,P0269,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),48,1,7008
+UCSF-PDGM-0270,P0270,1,4,"Glioblastoma, IDH-wildtype",wildtype,46,0,142431
+UCSF-PDGM-0272,P0272,0,3,"Astrocytoma, IDH-mutant",IDH2 p.Arg172Trp,35,1,52760
+UCSF-PDGM-0273,P0273,1,4,"Glioblastoma, IDH-wildtype",wildtype,47,1,28250
+UCSF-PDGM-0274,P0274,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132C,35,0,12642
+UCSF-PDGM-0275,P0275,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,84681
+UCSF-PDGM-0276,P0276,1,4,"Glioblastoma, IDH-wildtype",wildtype,51,1,163697
+UCSF-PDGM-0277,P0277,0,3,"Astrocytoma, IDH-wildtype",wildtype,75,0,5937
+UCSF-PDGM-0279,P0279,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,35487
+UCSF-PDGM-0280,P0280,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,1,183832
+UCSF-PDGM-0281,P0281,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",mutated (NOS),46,1,51196
+UCSF-PDGM-0282,P0282,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,48,0,69041
+UCSF-PDGM-0283,P0283,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,196204
+UCSF-PDGM-0284,P0284,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,0,46841
+UCSF-PDGM-0285,P0285,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,60,0,217292
+UCSF-PDGM-0286,P0286,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,39,0,71882
+UCSF-PDGM-0287,P0287,1,4,"Glioblastoma, IDH-wildtype",wildtype,59,0,70468
+UCSF-PDGM-0288,P0288,1,4,"Glioblastoma, IDH-wildtype",wildtype,46,1,58766
+UCSF-PDGM-0290,P0290,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,43,1,109201
+UCSF-PDGM-0291,P0291,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,0,95323
+UCSF-PDGM-0295,P0295,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,0,82183
+UCSF-PDGM-0296,P0296,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,67827
+UCSF-PDGM-0297,P0297,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,168082
+UCSF-PDGM-0298,P0298,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,48,1,29996
+UCSF-PDGM-0300,P0300,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,33,0,45270
+UCSF-PDGM-0302,P0302,0,2,"Astrocytoma, IDH-wildtype",wildtype,45,1,132255
+UCSF-PDGM-0303,P0303,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,64,1,226043
+UCSF-PDGM-0304,P0304,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,52,1,10372
+UCSF-PDGM-0305,P0305,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,36,0,10056
+UCSF-PDGM-0306,P0306,1,4,"Glioblastoma, IDH-wildtype",wildtype,70,0,94960
+UCSF-PDGM-0307,P0307,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,31,1,10406
+UCSF-PDGM-0308,P0308,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,45,1,117718
+UCSF-PDGM-0309,P0309,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,98144
+UCSF-PDGM-0310,P0310,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,1,110073
+UCSF-PDGM-0311,P0311,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,148348
+UCSF-PDGM-0312,P0312,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,0,14911
+UCSF-PDGM-0313,P0313,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,66997
+UCSF-PDGM-0314,P0314,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,1,189714
+UCSF-PDGM-0316,P0316,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,81790
+UCSF-PDGM-0317,P0317,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,34062
+UCSF-PDGM-0318,P0318,1,4,"Glioblastoma, IDH-wildtype",wildtype,33,0,142860
+UCSF-PDGM-0319,P0319,1,4,"Glioblastoma, IDH-wildtype",wildtype,83,0,139740
+UCSF-PDGM-0320,P0320,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,10479
+UCSF-PDGM-0321,P0321,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,0,65669
+UCSF-PDGM-0323,P0323,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,1,129121
+UCSF-PDGM-0324,P0324,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132G,37,1,72702
+UCSF-PDGM-0325,P0325,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,110089
+UCSF-PDGM-0326,P0326,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132C,32,0,110112
+UCSF-PDGM-0327,P0327,0,2,"Astrocytoma, IDH-wildtype",wildtype,57,1,50017
+UCSF-PDGM-0328,P0328,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,1,83044
+UCSF-PDGM-0329,P0329,1,4,"Glioblastoma, IDH-wildtype",wildtype,44,0,111703
+UCSF-PDGM-0330,P0330,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,0,196777
+UCSF-PDGM-0331,P0331,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,46,1,135972
+UCSF-PDGM-0332,P0332,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,1,67973
+UCSF-PDGM-0333,P0333,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,0,33522
+UCSF-PDGM-0334,P0334,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,48475
+UCSF-PDGM-0335,P0335,1,4,"Glioblastoma, IDH-wildtype",wildtype,41,0,19683
+UCSF-PDGM-0336,P0336,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,103154
+UCSF-PDGM-0337,P0337,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,112339
+UCSF-PDGM-0338,P0338,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,1,255108
+UCSF-PDGM-0339,P0339,1,4,"Glioblastoma, IDH-wildtype",wildtype,50,1,48383
+UCSF-PDGM-0340,P0340,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,0,16530
+UCSF-PDGM-0341,P0341,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,0,12422
+UCSF-PDGM-0342,P0342,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,0,6046
+UCSF-PDGM-0343,P0343,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,0,66146
+UCSF-PDGM-0344,P0344,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,112506
+UCSF-PDGM-0345,P0345,1,4,"Glioblastoma, IDH-wildtype",wildtype,46,0,11479
+UCSF-PDGM-0346,P0346,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,0,141837
+UCSF-PDGM-0347,P0347,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,131654
+UCSF-PDGM-0348,P0348,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,19434
+UCSF-PDGM-0349,P0349,0,3,"Astrocytoma, IDH-wildtype",wildtype,52,1,18242
+UCSF-PDGM-0350,P0350,1,4,"Glioblastoma, IDH-wildtype",wildtype,44,1,66459
+UCSF-PDGM-0351,P0351,0,2,"Astrocytoma, IDH-wildtype",wildtype,61,0,55305
+UCSF-PDGM-0352,P0352,0,3,"Astrocytoma, IDH-wildtype",wildtype,78,1,23900
+UCSF-PDGM-0353,P0353,1,4,"Glioblastoma, IDH-wildtype",wildtype,59,0,18763
+UCSF-PDGM-0354,P0354,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,0,107856
+UCSF-PDGM-0355,P0355,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,0,127864
+UCSF-PDGM-0356,P0356,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,104746
+UCSF-PDGM-0357,P0357,0,3,"Astrocytoma, IDH-wildtype",wildtype,43,0,18558
+UCSF-PDGM-0358,P0358,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,160353
+UCSF-PDGM-0359,P0359,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,0,101590
+UCSF-PDGM-0360,P0360,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,141967
+UCSF-PDGM-0361,P0361,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,24277
+UCSF-PDGM-0362,P0362,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,0,92468
+UCSF-PDGM-0363,P0363,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,118763
+UCSF-PDGM-0364,P0364,1,4,"Glioblastoma, IDH-wildtype",wildtype,47,1,81813
+UCSF-PDGM-0365,P0365,0,3,"Astrocytoma, IDH-wildtype",wildtype,74,1,39903
+UCSF-PDGM-0366,P0366,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,0,113353
+UCSF-PDGM-0367,P0367,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,59,0,61007
+UCSF-PDGM-0368,P0368,1,4,"Glioblastoma, IDH-wildtype",wildtype,59,0,16357
+UCSF-PDGM-0369,P0369,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,114907
+UCSF-PDGM-0370,P0370,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,0,44711
+UCSF-PDGM-0371,P0371,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,29760
+UCSF-PDGM-0372,P0372,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,151721
+UCSF-PDGM-0373,P0373,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,108343
+UCSF-PDGM-0374,P0374,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,0,23329
+UCSF-PDGM-0375,P0375,1,4,"Glioblastoma, IDH-wildtype",wildtype,44,1,55460
+UCSF-PDGM-0376,P0376,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,0,179271
+UCSF-PDGM-0377,P0377,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,0,212918
+UCSF-PDGM-0378,P0378,1,4,"Glioblastoma, IDH-wildtype",wildtype,31,0,6880
+UCSF-PDGM-0379,P0379,1,4,"Glioblastoma, IDH-wildtype",wildtype,43,1,69756
+UCSF-PDGM-0380,P0380,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,84172
+UCSF-PDGM-0381,P0381,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,46498
+UCSF-PDGM-0382,P0382,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,1,78169
+UCSF-PDGM-0383,P0383,1,4,"Glioblastoma, IDH-wildtype",wildtype,82,0,44410
+UCSF-PDGM-0384,P0384,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,50924
+UCSF-PDGM-0385,P0385,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,44995
+UCSF-PDGM-0386,P0386,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,0,95184
+UCSF-PDGM-0387,P0387,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,24279
+UCSF-PDGM-0388,P0388,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,1,8196
+UCSF-PDGM-0389,P0389,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,1,92599
+UCSF-PDGM-0390,P0390,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,107808
+UCSF-PDGM-0391,P0391,1,4,"Glioblastoma, IDH-wildtype",wildtype,59,0,32770
+UCSF-PDGM-0392,P0392,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,0,51428
+UCSF-PDGM-0393,P0393,1,4,"Glioblastoma, IDH-wildtype",wildtype,66,1,89333
+UCSF-PDGM-0394,P0394,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,94723
+UCSF-PDGM-0395,P0395,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,0,25809
+UCSF-PDGM-0396,P0396,1,4,"Glioblastoma, IDH-wildtype",wildtype,36,1,90777
+UCSF-PDGM-0397,P0397,1,4,"Glioblastoma, IDH-wildtype",wildtype,81,1,50717
+UCSF-PDGM-0398,P0398,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,97882
+UCSF-PDGM-0399,P0399,1,4,"Glioblastoma, IDH-wildtype",wildtype,48,1,135375
+UCSF-PDGM-0400,P0400,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,69487
+UCSF-PDGM-0401,P0401,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,83235
+UCSF-PDGM-0402,P0402,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,57780
+UCSF-PDGM-0403,P0403,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,91747
+UCSF-PDGM-0404,P0404,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,119693
+UCSF-PDGM-0405,P0405,1,4,"Glioblastoma, IDH-wildtype",wildtype,45,1,137296
+UCSF-PDGM-0406,P0406,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,161575
+UCSF-PDGM-0407,P0407,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,42,1,84284
+UCSF-PDGM-0409,P0409,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,0,136290
+UCSF-PDGM-0410,P0410,1,4,"Glioblastoma, IDH-wildtype",wildtype,49,1,112161
+UCSF-PDGM-0411,P0411,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,225157
+UCSF-PDGM-0412,P0412,1,4,"Glioblastoma, IDH-wildtype",wildtype,47,1,88252
+UCSF-PDGM-0413,P0413,1,4,"Glioblastoma, IDH-wildtype",wildtype,56,0,103906
+UCSF-PDGM-0414,P0414,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,0,93379
+UCSF-PDGM-0415,P0415,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,30,1,17329
+UCSF-PDGM-0416,P0416,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,1,40146
+UCSF-PDGM-0417,P0417,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,1,153608
+UCSF-PDGM-0418,P0418,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,70246
+UCSF-PDGM-0419,P0419,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,1,20026
+UCSF-PDGM-0420,P0420,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,0,23709
+UCSF-PDGM-0421,P0421,1,4,"Glioblastoma, IDH-wildtype",wildtype,80,1,26577
+UCSF-PDGM-0422,P0422,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,26355
+UCSF-PDGM-0423,P0423,1,4,"Glioblastoma, IDH-wildtype",wildtype,52,1,76003
+UCSF-PDGM-0424,P0424,1,4,"Glioblastoma, IDH-wildtype",wildtype,42,1,20108
+UCSF-PDGM-0425,P0425,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,1,71561
+UCSF-PDGM-0426,P0426,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,107636
+UCSF-PDGM-0427,P0427,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,51,1,125543
+UCSF-PDGM-0428,P0428,1,4,"Glioblastoma, IDH-wildtype",wildtype,42,1,31924
+UCSF-PDGM-0429,P0429,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,44969
+UCSF-PDGM-0430,P0430,1,4,"Glioblastoma, IDH-wildtype",wildtype,79,1,19538
+UCSF-PDGM-0431,P0431,1,4,"Glioblastoma, IDH-wildtype",wildtype,69,1,108617
+UCSF-PDGM-0432,P0432,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,19,0,154998
+UCSF-PDGM-0433,P0433,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,20190
+UCSF-PDGM-0434,P0434,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,1,75870
+UCSF-PDGM-0435,P0435,1,4,"Glioblastoma, IDH-wildtype",wildtype,73,1,53211
+UCSF-PDGM-0436,P0436,0,3,"Astrocytoma, IDH-wildtype",wildtype,57,0,34712
+UCSF-PDGM-0437,P0437,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132G,38,0,30370
+UCSF-PDGM-0438,P0438,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132C,38,0,17351
+UCSF-PDGM-0439,P0439,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,38,1,16555
+UCSF-PDGM-0440,P0440,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132G,31,1,261985
+UCSF-PDGM-0441,P0441,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,26,0,70144
+UCSF-PDGM-0442,P0442,0,2,"Astrocytoma, IDH-wildtype",wildtype,66,0,200700
+UCSF-PDGM-0443,P0443,0,2,"Astrocytoma, IDH-wildtype",wildtype,47,0,3402
+UCSF-PDGM-0444,P0444,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,32,1,165124
+UCSF-PDGM-0445,P0445,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,48,1,34112
+UCSF-PDGM-0446,P0446,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,71,0,67236
+UCSF-PDGM-0447,P0447,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,0,141411
+UCSF-PDGM-0448,P0448,0,2,"Astrocytoma, IDH-wildtype",wildtype,55,1,24238
+UCSF-PDGM-0449,P0449,0,3,"Astrocytoma, IDH-wildtype",wildtype,61,1,41800
+UCSF-PDGM-0450,P0450,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,0,37944
+UCSF-PDGM-0451,P0451,1,4,"Glioblastoma, IDH-wildtype",wildtype,43,1,86605
+UCSF-PDGM-0452,P0452,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,1,177603
+UCSF-PDGM-0453,P0453,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,1,177191
+UCSF-PDGM-0454,P0454,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,111652
+UCSF-PDGM-0455,P0455,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,1,308333
+UCSF-PDGM-0456,P0456,0,2,"Astrocytoma, IDH-wildtype",wildtype,66,1,24057
+UCSF-PDGM-0457,P0457,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,121993
+UCSF-PDGM-0458,P0458,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,1,126699
+UCSF-PDGM-0459,P0459,1,4,"Glioblastoma, IDH-wildtype",wildtype,78,1,33041
+UCSF-PDGM-0460,P0460,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132C,33,0,111978
+UCSF-PDGM-0461,P0461,1,4,"Glioblastoma, IDH-wildtype",wildtype,73,0,117088
+UCSF-PDGM-0462,P0462,1,4,"Glioblastoma, IDH-wildtype",wildtype,83,1,101365
+UCSF-PDGM-0463,P0463,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,0,43382
+UCSF-PDGM-0464,P0464,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,0,36091
+UCSF-PDGM-0465,P0465,0,2,"Astrocytoma, IDH-wildtype",wildtype,35,1,132375
+UCSF-PDGM-0466,P0466,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,0,189207
+UCSF-PDGM-0467,P0467,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,1,91128
+UCSF-PDGM-0468,P0468,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,38,1,65423
+UCSF-PDGM-0469,P0469,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,43,0,185446
+UCSF-PDGM-0470,P0470,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,85576
+UCSF-PDGM-0471,P0471,1,4,"Glioblastoma, IDH-wildtype",wildtype,26,0,154712
+UCSF-PDGM-0472,P0472,1,4,"Glioblastoma, IDH-wildtype",wildtype,76,0,77497
+UCSF-PDGM-0473,P0473,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,34,0,145196
+UCSF-PDGM-0474,P0474,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,40,1,84176
+UCSF-PDGM-0475,P0475,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,31,0,102361
+UCSF-PDGM-0476,P0476,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,22,0,3347
+UCSF-PDGM-0477,P0477,0,2,"Astrocytoma, IDH-wildtype",wildtype,69,0,5662
+UCSF-PDGM-0478,P0478,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,37,1,26920
+UCSF-PDGM-0479,P0479,1,4,"Glioblastoma, IDH-wildtype",wildtype,67,1,128899
+UCSF-PDGM-0480,P0480,1,4,"Glioblastoma, IDH-wildtype",wildtype,94,1,173503
+UCSF-PDGM-0481,P0481,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,132715
+UCSF-PDGM-0482,P0482,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,45,1,157551
+UCSF-PDGM-0483,P0483,0,2,"Astrocytoma, IDH-wildtype",wildtype,71,1,118205
+UCSF-PDGM-0484,P0484,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,0,26686
+UCSF-PDGM-0485,P0485,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,65,1,32122
+UCSF-PDGM-0486,P0486,0,3,"Astrocytoma, IDH-wildtype",wildtype,54,0,11611
+UCSF-PDGM-0487,P0487,1,4,"Glioblastoma, IDH-wildtype",wildtype,21,1,170011
+UCSF-PDGM-0488,P0488,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,1,125195
+UCSF-PDGM-0489,P0489,0,3,"Astrocytoma, IDH-mutant",IDH1 p.Arg132His,42,1,197152
+UCSF-PDGM-0490,P0490,0,2,"Astrocytoma, IDH-mutant",IDH1 p.R132H,29,1,47752
+UCSF-PDGM-0492,P0492,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,0,252294
+UCSF-PDGM-0493,P0493,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,1,183583
+UCSF-PDGM-0494,P0494,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,0,64192
+UCSF-PDGM-0495,P0495,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,11318
+UCSF-PDGM-0496,P0496,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,89468
+UCSF-PDGM-0497,P0497,1,4,"Glioblastoma, IDH-wildtype",wildtype,73,1,115856
+UCSF-PDGM-0498,P0498,1,4,"Glioblastoma, IDH-wildtype",wildtype,53,0,109939
+UCSF-PDGM-0499,P0499,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,34,1,98737
+UCSF-PDGM-0500,P0500,0,3,"Astrocytoma, IDH-wildtype",wildtype,47,1,1605
+UCSF-PDGM-0501,P0501,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,26,1,255209
+UCSF-PDGM-0502,P0502,1,4,"Glioblastoma, IDH-wildtype",wildtype,77,0,57774
+UCSF-PDGM-0503,P0503,1,4,"Glioblastoma, IDH-wildtype",wildtype,73,0,104718
+UCSF-PDGM-0504,P0504,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,0,57726
+UCSF-PDGM-0505,P0505,1,4,"Glioblastoma, IDH-wildtype",wildtype,63,1,23670
+UCSF-PDGM-0506,P0506,1,4,"Glioblastoma, IDH-wildtype",wildtype,85,1,48142
+UCSF-PDGM-0507,P0507,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,0,17702
+UCSF-PDGM-0508,P0508,1,4,"Glioblastoma, IDH-wildtype",wildtype,61,1,117018
+UCSF-PDGM-0509,P0509,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,30093
+UCSF-PDGM-0510,P0510,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,1,181191
+UCSF-PDGM-0511,P0511,1,4,"Glioblastoma, IDH-wildtype",wildtype,60,1,145664
+UCSF-PDGM-0512,P0512,1,4,"Glioblastoma, IDH-wildtype",wildtype,80,0,156968
+UCSF-PDGM-0513,P0513,1,4,"Glioblastoma, IDH-wildtype",wildtype,73,0,155119
+UCSF-PDGM-0514,P0514,1,4,"Glioblastoma, IDH-wildtype",wildtype,54,0,165827
+UCSF-PDGM-0515,P0515,1,4,"Glioblastoma, IDH-wildtype",wildtype,82,0,97433
+UCSF-PDGM-0516,P0516,1,4,"Glioblastoma, IDH-wildtype",wildtype,55,0,35134
+UCSF-PDGM-0517,P0517,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,53,1,75744
+UCSF-PDGM-0518,P0518,1,4,"Glioblastoma, IDH-wildtype",wildtype,32,1,245490
+UCSF-PDGM-0519,P0519,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,19189
+UCSF-PDGM-0520,P0520,1,4,"Glioblastoma, IDH-wildtype",wildtype,70,1,145081
+UCSF-PDGM-0521,P0521,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,1,21737
+UCSF-PDGM-0522,P0522,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,1,127510
+UCSF-PDGM-0523,P0523,1,4,"Glioblastoma, IDH-wildtype",wildtype,65,0,117203
+UCSF-PDGM-0524,P0524,1,4,"Glioblastoma, IDH-wildtype",wildtype,47,1,55153
+UCSF-PDGM-0525,P0525,1,4,"Glioblastoma, IDH-wildtype",wildtype,62,0,61558
+UCSF-PDGM-0526,P0526,1,4,"Glioblastoma, IDH-wildtype",wildtype,74,1,85980
+UCSF-PDGM-0527,P0527,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,106459
+UCSF-PDGM-0528,P0528,1,4,"Glioblastoma, IDH-wildtype",wildtype,57,1,77991
+UCSF-PDGM-0529,P0529,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132S,34,1,149786
+UCSF-PDGM-0530,P0530,0,3,"Astrocytoma, IDH-mutant",IDH1 p.R132H,34,0,189321
+UCSF-PDGM-0531,P0531,1,4,"Astrocytoma, IDH-mutant",IDH1 p.R132H,36,1,149953
+UCSF-PDGM-0532,P0532,1,4,"Glioblastoma, IDH-wildtype",wildtype,75,1,30523
+UCSF-PDGM-0533,P0533,1,4,"Glioblastoma, IDH-wildtype",wildtype,31,0,181575
+UCSF-PDGM-0534,P0534,1,4,"Glioblastoma, IDH-wildtype",wildtype,71,1,26835
+UCSF-PDGM-0535,P0535,0,3,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",IDH1 p.R132H,19,1,48362
+UCSF-PDGM-0536,P0536,1,4,"Glioblastoma, IDH-wildtype",wildtype,58,0,48477
+UCSF-PDGM-0537,P0537,1,4,"Glioblastoma, IDH-wildtype",wildtype,64,1,15585
+UCSF-PDGM-0538,P0538,1,4,"Glioblastoma, IDH-wildtype",wildtype,41,0,43251
+UCSF-PDGM-0539,P0539,1,4,"Glioblastoma, IDH-wildtype",wildtype,72,1,11785
+UCSF-PDGM-0540,P0540,0,2,"Oligodendroglioma, IDH-mutant, 1p/19q-codeleted",IDH1 p.R132H,70,0,24678
+UCSF-PDGM-0541,P0541,1,4,"Glioblastoma, IDH-wildtype",wildtype,68,0,126188

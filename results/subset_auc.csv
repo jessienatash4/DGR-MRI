@@ -1,0 +1,5 @@
+subset,n,n_pos,age_sex,age_volume,enet,svm,rf
+lower_vs_GBM,466,368,0.83,0.861,0.975,0.977,0.982
+lower_vs_Grade4_bukan_GBM,126,28,0.4,0.581,0.841,0.869,0.916
+lowerIDHwt_vs_GBM,391,368,0.6,0.731,0.977,0.977,0.989
+lowerIDHmut_vs_Grade4IDHmut,103,28,0.488,0.653,0.855,0.89,0.918
