@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# data pasien/citra turunan: besar dan tidak perlu di-commit
+data/
+demo/
+*.npz
+*.zip

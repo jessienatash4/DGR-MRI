@@ -1,6 +1,8 @@
 """Definisi pipeline, grid, dan satu fold nested-CV (dipakai 06 dan 08)."""
+import warnings
 import numpy as np
 from sklearn.base import clone
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -82,7 +84,19 @@ def get_features(df, rad_cols, spec):
 
 
 def run_fold(spec, X, y, groups, tr, te, seed, names):
-    """Satu fold luar: tuning di inner CV, prediksi fold uji, threshold dari prediksi inner out-of-fold."""
+    """Satu fold luar. Peringatan dari worker joblib tidak ikut filter proses utama, jadi di sini
+    ConvergenceWarning ditangkap dan DIHITUNG (kolom n_conv_warn di params_<model>.csv), bukan dibiarkan membanjiri terminal."""
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        te_, p, thr, feats, params = _run_fold(spec, X, y, groups, tr, te, seed, names)
+    params = dict(params)
+    params["n_conv_warn"] = sum(issubclass(w.category, ConvergenceWarning) for w in caught)
+    params["n_other_warn"] = sum(not issubclass(w.category, ConvergenceWarning) for w in caught)
+    return te_, p, thr, feats, params
+
+
+def _run_fold(spec, X, y, groups, tr, te, seed, names):
+    """Tuning di inner CV, prediksi fold uji, threshold dari prediksi inner out-of-fold."""
     inner = list(StratifiedGroupKFold(C.INNER_FOLDS, shuffle=True, random_state=seed)
                  .split(X[tr], y[tr], groups[tr]))
     if spec["grid"]:

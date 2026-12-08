@@ -45,5 +45,11 @@ def one_perm(k):
 null = np.array(Parallel(n_jobs=args.n_jobs)(delayed(one_perm)(k) for k in tqdm(range(args.n_perm))))
 np.save(C.RES / f"perm_{args.model}.npy", null)
 obs = np.mean([roc_auc_score(y, r) for r in np.load(C.RES / f"oof_{args.model}.npy")])
-p = (1 + (null >= obs).sum()) / (1 + len(null))
-print(f"AUC observed = {obs:.3f} | null mean = {null.mean():.3f} (SD {null.std():.3f}) | p = {p:.4f} (N={len(null)})")
+n_ge = int((null >= obs).sum())
+p = (1 + n_ge) / (1 + len(null))
+p_txt = f"p = {p:.4f}" if n_ge > 0 else f"p < {1 / (1 + len(null)):.4f} (batas resolusi {len(null)} permutasi; tidak ada AUC acak >= observed)"
+msg = (f"Model {args.model}: AUC observed = {obs:.3f} | AUC null: rata-rata {null.mean():.3f}, SD {null.std():.3f}, "
+       f"rentang {null.min():.3f}-{null.max():.3f} | {p_txt}")
+print(msg)
+print("Cek kewajaran: rata-rata AUC null harus dekat 0,5. Jika jauh di atas 0,5, ada kebocoran di pipeline.")
+(C.RES / f"perm_{args.model}.txt").write_text(msg + "\n")

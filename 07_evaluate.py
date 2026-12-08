@@ -13,6 +13,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import (roc_auc_score, average_precision_score, brier_score_loss, f1_score,
                              confusion_matrix, roc_curve)
 
@@ -41,6 +42,15 @@ def cal_slope_intercept(yy, p):
     return float(m.coef_[0][0]), float(m.intercept_[0])
 
 
+def recalibrate(yy, p, seed):
+    """Rekalibrasi logistik 1 variabel (logit p) dengan validasi silang agar tidak optimistis.
+    Perlu karena class_weight='balanced' menggeser probabilitas ke prior 50:50 (intersep kalibrasi ~ log(396/98))."""
+    q = np.clip(p, 1e-6, 1 - 1e-6)
+    z = np.log(q / (1 - q)).reshape(-1, 1)
+    return cross_val_predict(make_lr("l2", 1e6, max_iter=2000), z, yy,
+                             cv=StratifiedKFold(5, shuffle=True, random_state=seed), method="predict_proba")[:, 1]
+
+
 # ---------- bootstrap tingkat pasien (resample yang sama untuk semua model) ----------
 boots = []
 while len(boots) < args.boot:
@@ -63,10 +73,13 @@ for m in order:
         cm = confusion_matrix(y, pred, labels=[0, 1]); cm_sum += cm
         sens = cm[1, 1] / cm[1].sum(); spec = cm[0, 0] / cm[0].sum()
         sl, ic = cal_slope_intercept(y, p)
+        prc = recalibrate(y, p, C.SEED + r)
+        slr, icr = cal_slope_intercept(y, prc)
         pred05 = (p >= 0.5).astype(int); c5 = confusion_matrix(y, pred05, labels=[0, 1])
         per.append(dict(
             auc=roc_auc_score(y, p), pr_auc_lower=average_precision_score(1 - y, 1 - p),
             brier=brier_score_loss(y, p), cal_slope=sl, cal_intercept=ic,
+            brier_recal=brier_score_loss(y, prc), cal_slope_recal=slr, cal_intercept_recal=icr,
             sens_g4=sens, spec_lower=spec, bal_acc=(sens + spec) / 2,
             macro_f1=f1_score(y, pred, average="macro"),
             bal_acc_thr05=(c5[1, 1] / c5[1].sum() + c5[0, 0] / c5[0].sum()) / 2))
@@ -108,7 +121,7 @@ print(summ.round(3).to_string(index=False))
 print("\nPerbandingan vs baseline:\n", cmp.round(3).to_string(index=False))
 best = summ[summ.model.isin(["enet", "svm", "rf", "enet_plus_clin"])].auc.max() if len(summ) else 0
 if best > 0.9:
-    print("\n!!! AUC > 0,9 : audit kebocoran data sebelum melaporkan (dedup follow-up, pipeline, fitur terlarang). !!!")
+    print("\n!!! AUC > 0,9 : jalankan 09_leakage_audit.py dan 08_permutation_test.py sebelum melaporkan. !!!")
 
 # ---------- plot ROC & kalibrasi ----------
 fig, ax = plt.subplots(1, 2, figsize=(12, 5))
@@ -156,3 +169,27 @@ if "enet" in order:
                             proporsi_benar=round(float(correct), 3)))
     pd.DataFrame(sub).to_csv(C.RES / "subgroup_posthoc.csv", index=False)
     print("\nKetepatan prediksi enet per subgrup (post hoc, BUKAN fitur):\n", pd.DataFrame(sub).to_string(index=False))
+
+
+# ---------- AUC pada subset sulit (apakah sinyal hanya usia/IDH/GBM?) ----------
+if "tumor_type" in idx.columns:
+    tt = idx.tumor_type.astype(str)
+    gbm = tt.str.contains("Glioblastoma")
+    low, g4 = (y == 0), (y == 1)
+    subsets = {"lower_vs_GBM": low | (g4 & gbm), "lower_vs_Grade4_bukan_GBM": low | (g4 & ~gbm)}
+    if "idh" in idx.columns:
+        wt = idx.idh.astype(str).str.lower().str.contains("wild")
+        subsets["lowerIDHwt_vs_GBM"] = (low & wt) | (g4 & gbm)
+        subsets["lowerIDHmut_vs_Grade4IDHmut"] = (low & ~wt) | (g4 & ~wt)
+    rows2 = []
+    for name, msk in subsets.items():
+        msk = msk.to_numpy()
+        if y[msk].sum() < 5 or (1 - y[msk]).sum() < 5:
+            continue
+        r = dict(subset=name, n=int(msk.sum()), n_pos=int(y[msk].sum()))
+        for m in [m for m in ("age_sex", "age_volume", "enet", "svm", "rf") if m in order]:
+            r[m] = float(np.mean([roc_auc_score(y[msk], OOF[m][k][msk]) for k in range(R)]))
+        rows2.append(r)
+    if rows2:
+        sa = pd.DataFrame(rows2); sa.round(3).to_csv(C.RES / "subset_auc.csv", index=False)
+        print("\nAUC pada subset sulit (OOF):\n", sa.round(3).to_string(index=False))
