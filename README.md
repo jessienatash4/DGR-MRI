@@ -51,3 +51,7 @@ python make_synthetic_demo.py && python 06_run_models.py --repeats 2 && python 0
 ## Status pengujian
 Diuji: 06, 07, 08, 09, models.py, utils.py (data sintetis); 06–08 juga sudah dijalankan pada data asli (494 pasien); 01, 02b, 04, label_fractions (data tiruan).
 **Belum dijalankan pada data asli:** 01–03 terhadap Hugging Face; **05** (PyRadiomics gagal diinstal di Python 3.12 saat penyusunan). Kirim pesan error bila ada.
+
+
+# Contoh Output Data Hasil Run Code
+https://drive.google.com/drive/folders/1gDTTsJLn_2zsVFnynNEHurj93cIeagdI?usp=drive_link
