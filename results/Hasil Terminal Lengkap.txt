@@ -1,0 +1,334 @@
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 01_build_patient_table.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HF: 501 volume | slice/volume min-max: 155-155
+
+Follow-up dibuang (catatan TCIA): 6 -> ['UCSF-PDGM-0429_FU003d', 'UCSF-PDGM-0396_FU175d', 'UCSF-PDGM-0409_FU001d', 'UCSF-PDGM-0433_FU007d', 'UCSF-PDGM-0431_FU001d', 'UCSF-PDGM-0391_FU016d']
+
+Kolom CSV klinis: ['ID', 'Sex', 'Age at MRI', 'WHO CNS Grade', 'Final pathologic diagnosis (WHO 2021)', 'MGMT status', 'MGMT index', '1p/19q', 'IDH', '1-dead 0-alive', 'OS', 'EOR', 'Biopsy prior to imaging', 'BraTS21 ID', 'BraTS21 Segmentation Cohort', 'BraTS21 MGMT Cohort']
+Pemetaan kolom: {'id': 'ID', 'sex': 'Sex', 'age': 'Age at MRI', 'grade': 'WHO CNS Grade', 'diagnosis': 'Final pathologic diagnosis (WHO 2021)', 'idh': 'IDH'}
+CSV: 495 pasien | grade kosong/unknown: 0
+
+Cocok: 495 | hanya di HF: 0 | hanya di CSV: 0 (-> data/unmatched_ids.csv)
+
+Cek silang grade HF vs CSV (n=408): tidak cocok = 0
+Cek silang usia HF vs CSV: selisih > 1 tahun = 0 dari 408
+
+=== Kohort akhir (label dari CSV TCIA v5) ===
+grade
+2     56
+3     43
+4    396
+Name: count, dtype: int64
+Lower grade (0): 99 | Grade 4 (1): 396 | total: 495 | pasien unik: 495
+
+Crosstab grade x diagnosis:
+ grade                                             2   3    4
+tumor_type                                                  
+Astrocytoma, IDH-mutant                          35  27   28
+Astrocytoma, IDH-wildtype                        10  14    0
+Glioblastoma, IDH-wildtype                        0   0  368
+Oligodendroglioma, IDH-mutant, 1p/19q-codeleted  11   2    0
+
+Crosstab grade x IDH:
+ grade              2   3    4
+idh                          
+IDH1 p.Arg132His   0   1    0
+IDH1 p.R132C       2   2    4
+IDH1 p.R132G       2   2    1
+IDH1 p.R132H      21  19   14
+IDH1 p.R132S       0   1    1
+IDH2 p.Arg172Trp   0   1    0
+IDH2 p.R172K       1   0    0
+mutated (NOS)     20   3    8
+wildtype          10  14  368
+
+Usia median per grade:
+ grade
+2    38.0
+3    46.0
+4    61.0
+Name: age, dtype: float64
+
+CATATAN: tumor_type/idh/grade BUKAN fitur model (kebocoran label). Hanya untuk analisis post hoc.
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 02_check_images.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fitur dataset: {'volume_id': Value(dtype='string', id=None), 'slice_id': Value(dtype='int32', id=None), 't1': Image(mode=None, decode=True, id=None), 't1c': Image(mode=None, decode=True, id=None), 't2': Image(mode=None, decode=True, id=None), 'tumor_mask': Image(mode=None, decode=True, id=None), 'is_tumorous': Value(dtype='bool', id=None), 'tumor_type': Value(dtype='string', id=None), 'who_grade': Value(dtype='string', id=None), 'sex': Value(dtype='string', id=None), 'age': Value(dtype='float32', id=None)}
+Slice bertumor pertama ditemukan di baris 88: volume=UCSF-PDGM-0152 slice=88
+t1          mode=L      dtype=uint8 shape=(240, 240) min=0 max=179 nilai_unik=172
+t1c         mode=L      dtype=uint8 shape=(240, 240) min=0 max=223 nilai_unik=200
+t2          mode=L      dtype=uint8 shape=(240, 240) min=0 max=214 nilai_unik=177
+tumor_mask  mode=L      dtype=uint8 shape=(240, 240) min=0 max=4 nilai_unik=3
+Nilai unik mask: [0 2 4]
+
+INTERPRETASI:
+- nilai_unik <= 256 pada T1/T1c/T2  -> kemungkinan 8-bit: utamakan fitur shape & first-order,
+  tekstur halus kurang andal. Tetap pakai binCount tetap (config.BIN_COUNT).
+- Mask 0/1 -> whole tumor = mask>0. Mask 0/255 -> otomatis memakai >127.
+- Mask multi-label (mis. 0,1,2,4): JANGAN berasumsi artinya; cek dokumentasi TCIA. Analisis utama: mask>0.
+- Jika nilai mask berisik (banyak nilai unik) -> kemungkinan JPEG; set config.MASK_THRESHOLD=127.
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 02b_check_intensity_scaling.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+     frac_slices_max255  median_slice_max  min_slice_max
+seq                                                     
+t1                 0.01            179.87         121.53
+t1c                0.01            206.30         120.07
+t2                 0.01            204.37         120.20
+
+Rata-rata proporsi slice ber-max 255: 0.01
+=> Tampaknya PER VOLUME (atau tidak diskalakan per slice): fitur 3D tetap bermakna, walau 8-bit.
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 03_build_volumes.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+volume: 100%|█████████████████████████████████| 495/495 [04:27<00:00,  1.85it/s]
+Selesai. Volume tersimpan di D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\data\vol
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 04_qc_masks.py
+       count          mean           std  ...      50%        75%       max
+grade                                     ...                              
+2       56.0  49333.125000  45400.144357  ...  36947.5   65470.50  200700.0
+3       43.0  79333.372093  73062.635960  ...  48362.0  107569.00  261985.0
+4      396.0  96305.694444  58559.050511  ...  90952.5  131919.25  321345.0
+
+[3 rows x 8 columns]
+
+Dikeluarkan otomatis: 1 pasien -> data/qc_excluded.csv
+Overlay disimpan di D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\data\qc - periksa secara visual!
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 05_extract_radiomics.py
+Mengekstrak 494 pasien (binCount=32, spacing=(1.0, 1.0, 1.0))
+  2%|█                                         | 12/494 [00:00<00:05, 89.75it/s]Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+  5%|██                                        | 24/494 [00:14<05:25,  1.44it/s]GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+Fixed bin Count enabled! However, we recommend using a fixed bin Width. See http://pyradiomics.readthedocs.io/en/latest/faq.html#radiomics-fixed-bin-width for more details
+  7%|███                                       | 36/494 [00:25<06:17,  1.21it/s]GLCM is symmetrical, therefore Sum Average = 2 * Joint Average, only 1 needs to be calculated
+100%|█████████████████████████████████████████| 494/494 [10:48<00:00,  1.31s/it]
+Berhasil: 494 | gagal: 0  (lihat data/radiomics_failed.csv)
+Jumlah kolom fitur: 296
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 06_run_models.py --repeats 2 --models enet
+Pasien: 494 | lower grade: 98 | Grade 4: 396 | fitur radiomics: 296
+
+>>> enet  (fitur masuk: 296)
+enet: 100%|████████████████████████████████████| 10/10 [00:00<00:00, 623.49it/s]
+enet: AUC rata-rata antar pengulangan = 0.960 (SD 0.003)
+
+Selesai. Lanjut: python 07_evaluate.py
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 06_run_models.py
+Pasien: 494 | lower grade: 98 | Grade 4: 396 | fitur radiomics: 296
+
+>>> dummy  (fitur masuk: 2)
+dummy: 100%|████████████████████████████████████| 50/50 [00:06<00:00,  8.06it/s]
+dummy: AUC rata-rata antar pengulangan = 0.493 (SD 0.000)
+
+>>> age_sex  (fitur masuk: 2)
+age_sex: 100%|██████████████████████████████████| 50/50 [00:00<00:00, 51.94it/s]
+age_sex: AUC rata-rata antar pengulangan = 0.800 (SD 0.002)
+
+>>> volume  (fitur masuk: 1)
+volume: 100%|███████████████████████████████████| 50/50 [00:01<00:00, 29.10it/s]
+volume: AUC rata-rata antar pengulangan = 0.689 (SD 0.002)
+
+>>> age_volume  (fitur masuk: 2)
+age_volume: 100%|███████████████████████████████| 50/50 [00:01<00:00, 29.22it/s]
+age_volume: AUC rata-rata antar pengulangan = 0.841 (SD 0.003)
+
+>>> enet  (fitur masuk: 296)
+enet: 100%|█████████████████████████████████████| 50/50 [01:36<00:00,  1.93s/it]
+enet: AUC rata-rata antar pengulangan = 0.965 (SD 0.005)
+
+>>> svm  (fitur masuk: 296)
+svm: 100%|██████████████████████████████████████| 50/50 [00:39<00:00,  1.26it/s]
+svm: AUC rata-rata antar pengulangan = 0.970 (SD 0.004)
+
+>>> rf  (fitur masuk: 296)
+rf: 100%|███████████████████████████████████████| 50/50 [04:28<00:00,  5.36s/it]
+rf: AUC rata-rata antar pengulangan = 0.977 (SD 0.004)
+
+>>> enet_plus_clin  (fitur masuk: 298)
+enet_plus_clin: 100%|███████████████████████████| 50/50 [01:34<00:00,  1.89s/it]
+enet_plus_clin: AUC rata-rata antar pengulangan = 0.964 (SD 0.005)
+
+Selesai. Lanjut: python 07_evaluate.py
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 07_evaluate.py
+         model   auc  auc_ci_lo  auc_ci_hi  auc_sd_repeats  pr_auc_lower  brier  cal_slope  cal_intercept  brier_recal  cal_slope_recal  cal_intercept_recal  sens_g4  spec_lower  bal_acc  macro_f1  bal_acc_thr05
+         dummy 0.493      0.475      0.510           0.000         0.196  0.159      0.661          0.474        0.159            0.661                0.474    1.000       0.000    0.500     0.445          0.500
+       age_sex 0.800      0.746      0.850           0.002         0.491  0.178      0.975          1.378        0.126            0.968                0.037    0.808       0.695    0.752     0.711          0.751
+        volume 0.689      0.626      0.748           0.002         0.405  0.219      1.001          1.391        0.145            0.950                0.065    0.634       0.697    0.665     0.590          0.664
+    age_volume 0.841      0.791      0.885           0.003         0.598  0.159      0.967          1.368        0.113            0.972                0.030    0.739       0.750    0.744     0.678          0.760
+          enet 0.965      0.946      0.980           0.005         0.865  0.068      1.392          1.242        0.054            0.975                0.017    0.906       0.930    0.918     0.873          0.918
+           svm 0.970      0.952      0.983           0.004         0.889  0.050      1.233         -0.166        0.050            0.977                0.013    0.910       0.928    0.919     0.877          0.891
+            rf 0.977      0.959      0.991           0.005         0.938  0.046      1.551          0.709        0.040            0.962                0.019    0.913       0.944    0.928     0.885          0.925
+enet_plus_clin 0.964      0.945      0.980           0.006         0.877  0.067      1.308          1.242        0.054            0.974                0.018    0.905       0.933    0.919     0.873          0.921
+
+Perbandingan vs baseline:
+          model   baseline  delta_auc  ci_lo  ci_hi  frac_boot_le0
+        volume    age_sex     -0.113 -0.197 -0.029          0.995
+    age_volume    age_sex      0.041  0.010  0.073          0.008
+          enet    age_sex      0.165  0.117  0.218          0.000
+           svm    age_sex      0.169  0.122  0.223          0.000
+            rf    age_sex      0.176  0.127  0.230          0.000
+enet_plus_clin    age_sex      0.164  0.117  0.216          0.000
+       age_sex age_volume     -0.041 -0.073 -0.010          0.992
+        volume age_volume     -0.153 -0.217 -0.094          1.000
+          enet age_volume      0.124  0.084  0.167          0.000
+           svm age_volume      0.128  0.088  0.172          0.000
+            rf age_volume      0.135  0.096  0.179          0.000
+enet_plus_clin age_volume      0.123  0.085  0.167          0.000
+
+!!! AUC > 0,9 : jalankan 09_leakage_audit.py dan 08_permutation_test.py sebelum melaporkan. !!!
+
+Fitur paling stabil (enet):
+                                               feature  freq  mean_coef  spearman_age  spearman_tumor_voxels
+                      t1c__original_glszm_ZoneEntropy  1.00       0.79          0.38                   0.29
+                     t1c__original_firstorder_Maximum  0.98       0.35          0.19                   0.51
+       t2__original_glrlm_LongRunLowGrayLevelEmphasis  0.86       0.17          0.10                  -0.00
+                                          lbl__frac_4  0.84       1.09          0.36                   0.05
+                t1c__original_glszm_LargeAreaEmphasis  0.84      -0.21         -0.08                   0.77
+                       t2__original_firstorder_Median  0.80      -0.20         -0.47                   0.33
+t1__original_gldm_SmallDependenceLowGrayLevelEmphasis  0.80      -0.18         -0.06                  -0.49
+            t1c__original_glszm_SizeZoneNonUniformity  0.78       0.32          0.19                   0.78
+     t1c__original_glrlm_LongRunHighGrayLevelEmphasis  0.78      -0.26          0.06                  -0.05
+      t1__original_glrlm_LongRunHighGrayLevelEmphasis  0.78       0.20          0.10                   0.19
+                t1c__original_gldm_DependenceVariance  0.74       0.33          0.19                   0.51
+                       t1__original_glcm_ClusterShade  0.66      -0.13         -0.24                  -0.07
+                       t1__original_firstorder_Median  0.64       0.08          0.39                  -0.00
+                 t2__original_firstorder_10Percentile  0.62      -0.17         -0.48                   0.21
+                               t1__original_glcm_Imc1  0.54      -0.11         -0.01                  -0.41
+
+Ketepatan prediksi enet per subgrup (post hoc, BUKAN fitur):
+         by                                           value   n              grade_mix  proporsi_benar
+tumor_type                         Astrocytoma, IDH-mutant  90  {2: 35, 3: 27, 4: 28}           0.784
+tumor_type                       Astrocytoma, IDH-wildtype  23         {2: 10, 3: 13}           0.943
+tumor_type                      Glioblastoma, IDH-wildtype 368               {4: 368}           0.940
+tumor_type Oligodendroglioma, IDH-mutant, 1p/19q-codeleted  13          {2: 11, 3: 2}           0.885
+       idh                                IDH1 p.Arg132His   1                 {3: 1}           1.000
+       idh                                    IDH1 p.R132C   8     {2: 2, 3: 2, 4: 4}           0.512
+       idh                                    IDH1 p.R132G   5     {2: 2, 3: 2, 4: 1}           1.000
+       idh                                    IDH1 p.R132H  54  {2: 21, 3: 19, 4: 14}           0.798
+       idh                                    IDH1 p.R132S   2           {3: 1, 4: 1}           1.000
+       idh                                IDH2 p.Arg172Trp   1                 {3: 1}           1.000
+       idh                                    IDH2 p.R172K   1                 {2: 1}           1.000
+       idh                                   mutated (NOS)  31    {2: 20, 3: 3, 4: 8}           0.803
+       idh                                        wildtype 391 {2: 10, 3: 13, 4: 368}           0.940
+
+AUC pada subset sulit (OOF):
+                      subset   n  n_pos  age_sex  age_volume  enet   svm    rf
+               lower_vs_GBM 466    368    0.830       0.861 0.975 0.977 0.982
+  lower_vs_Grade4_bukan_GBM 126     28    0.400       0.581 0.841 0.869 0.916
+          lowerIDHwt_vs_GBM 391    368    0.600       0.731 0.977 0.977 0.989
+lowerIDHmut_vs_Grade4IDHmut 103     28    0.488       0.653 0.855 0.890 0.918
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 08_permutation_test.py
+100%|█████████████████████████████████████████| 200/200 [30:01<00:00,  9.01s/it]
+Model enet: AUC observed = 0.965 | AUC null: rata-rata 0.493, SD 0.034, rentang 0.402-0.593 | p < 0.0050 (batas resolusi 200 permutasi; tidak ada AUC acak >= observed)
+Cek kewajaran: rata-rata AUC null harus dekat 0,5. Jika jauh di atas 0,5, ada kebocoran di pipeline.
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 09_leakage_audit.py 
+n=494 | lower=98 | Grade 4=396 | fitur=296
+Baris fitur identik persis: 0
+Jarak tetangga terdekat: median=10.80, minimum=6.56
+
+10 pasangan paling mirip (jarak kecil + usia/jenis kelamin sama = curiga follow-up yang lolos):
+  UCSF-PDGM-0209 vs UCSF-PDGM-0410 | jarak=6.56 | usia 61/49 | sex 0/1 | grade 4/4
+  UCSF-PDGM-0328 vs UCSF-PDGM-0362 | jarak=7.51 | usia 54/75 | sex 1/0 | grade 4/4
+  UCSF-PDGM-0162 vs UCSF-PDGM-0460 | jarak=7.72 | usia 33/33 | sex 1/0 | grade 4/4
+  UCSF-PDGM-0523 vs UCSF-PDGM-0410 | jarak=7.72 | usia 65/49 | sex 0/1 | grade 4/4
+  UCSF-PDGM-0535 vs UCSF-PDGM-0407 | jarak=7.81 | usia 19/42 | sex 1/1 | grade 3/4
+  UCSF-PDGM-0520 vs UCSF-PDGM-0452 | jarak=8.00 | usia 70/76 | sex 1/1 | grade 4/4
+  UCSF-PDGM-0457 vs UCSF-PDGM-0405 | jarak=8.00 | usia 61/45 | sex 1/1 | grade 4/4
+  UCSF-PDGM-0169 vs UCSF-PDGM-0183 | jarak=8.05 | usia 79/76 | sex 1/0 | grade 4/4
+  UCSF-PDGM-0327 vs UCSF-PDGM-0267 | jarak=8.06 | usia 57/45 | sex 1/1 | grade 2/2
+  UCSF-PDGM-0281 vs UCSF-PDGM-0272 | jarak=8.20 | usia 46/35 | sex 1/1 | grade 2/3
+ablasi: 100%|█████████████████████████████████| 150/150 [03:54<00:00,  1.56s/it]
+
+Ablasi kelompok fitur (Elastic-Net, AUC rata-rata antar pengulangan):
+                subset  n_fitur   auc  auc_sd
+        hanya_tekstur      225 0.964   0.002
+          semua_fitur      296 0.962   0.004
+            hanya_t1c       93 0.959   0.005
+tanpa_shape_tanpa_lbl      279 0.959   0.007
+            tanpa_lbl      293 0.958   0.007
+            hanya_lbl        3 0.951   0.009
+     hanya_firstorder       54 0.933   0.005
+             hanya_t2       93 0.869   0.004
+             hanya_t1       93 0.810   0.008
+          hanya_shape       14 0.744   0.002
+
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 10_plot_confusion_matrices.py
+Berhasil disimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_enet.png
+Berhasil disimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_svm.png
+Berhasil disimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_rf.png
+
+Semua Confusion Matrix selesai dibuat.
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> 
