@@ -325,10 +325,15 @@ tanpa_shape_tanpa_lbl      279 0.959   0.007
              hanya_t1       93 0.810   0.008
           hanya_shape       14 0.744   0.002
 
-(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 10_plot_confusion_matrices.py
-Berhasil disimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_enet.png
-Berhasil disimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_svm.png
-Berhasil disimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_rf.png
+(.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> python 10_visualisasi.py
 
-Semua Confusion Matrix selesai dibuat.
+========== CONFUSION MATRIX ==========
+Confusion Matrix ENET tersimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_enet.png
+Confusion Matrix RF tersimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_rf.png
+Confusion Matrix SVM tersimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\confusion_matrix_svm.png
+
+========== SENSITIVITY DAN SPECIFICITY ==========
+Grafik Sensitivity dan Specificity tersimpan: D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main\results\sensitivity_specificity_comparison.png
+
+Semua visualisasi berhasil dibuat.
 (.venv) PS D:\1. SEMESTER 5\ML (Pembelajaran Mesin)\DGR-MRI-main> 
