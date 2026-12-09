@@ -1,0 +1,117 @@
+DGR-MRI WEBSITE — PAGE 09
+MODEL INFORMATION / ABOUT DGR-MRI
+
+1. TUJUAN HALAMAN
+Memberikan transparansi tentang apa yang dikerjakan model, data input yang dibutuhkan, target klasifikasi, metodologi, performa validasi, versi model, dan batasan penggunaan. Halaman ini membantu dokter memahami ruang lingkup output sebelum menggunakannya.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── ModelInformationPage
+        ├── PageHeader
+        │   ├── PageTitle: About DGR-MRI
+        │   └── ActiveModelVersionBadge
+        ├── ModelOverviewCard
+        │   ├── ModelName
+        │   ├── ModelPurpose
+        │   ├── IntendedUser
+        │   └── CurrentDeploymentStatus
+        ├── PredictionTargetCard
+        │   ├── LowerGradeDefinition [WHO CNS Grade 2–3]
+        │   ├── Grade4Definition [WHO CNS Grade 4]
+        │   └── BinaryTaskWarning
+        ├── RequiredInputCard
+        │   ├── T1SequenceItem
+        │   ├── T1cSequenceItem
+        │   ├── T2SequenceItem
+        │   ├── TumorMaskItem
+        │   └── UnsupportedSequenceNotice [FLAIR]
+        ├── PipelineDiagramPanel
+        │   ├── VolumePreparation
+        │   ├── IntensityNormalization
+        │   ├── 3DRadiomicsExtraction
+        │   ├── FeatureSelectionAndScaling
+        │   └── ClassifierInference
+        ├── ValidationPerformancePanel
+        │   ├── CohortDescription
+        │   ├── ValidationDesign
+        │   ├── AUCResultsTable
+        │   ├── ConfidenceIntervalNotice
+        │   └── NoExternalValidationNotice
+        ├── LimitationsPanel
+        │   ├── BinaryClassificationLimitation
+        │   ├── DatasetAndProtocolLimitations
+        │   ├── MaskLabelMappingLimitation
+        │   ├── SpacingAssumptionLimitation
+        │   ├── NoExternalValidationLimitation
+        │   └── ClinicalUseDisclaimer
+        ├── ModelVersionHistory
+        └── DocumentationLinks
+
+3. INFORMASI MODEL YANG HARUS TAMPIL
+A. Tujuan
+DGR-MRI adalah pipeline radiomics 3D dan machine learning untuk membedakan diffuse glioma lower grade (WHO CNS Grade 2–3) dari Grade 4.
+
+B. Target klasifikasi
+- Kelas 0: Lower grade, WHO CNS Grade 2–3.
+- Kelas 1: WHO CNS Grade 4.
+- Ini adalah klasifikasi biner. Model yang ada tidak memisahkan Grade 2 dari Grade 3.
+
+C. Input saat ini
+- MRI T1.
+- MRI T1c.
+- MRI T2.
+- Tumor segmentation mask.
+- FLAIR tidak termasuk dalam konfigurasi repository saat ini.
+
+D. Metodologi ringkas
+- Rekonstruksi volume 3D.
+- Z-score normalization per sekuens pada voxel otak dengan intensitas > 0.
+- Ekstraksi PyRadiomics 3D pada citra Original.
+- Kelompok fitur: shape, first-order, GLCM, GLRLM, GLSZM, GLDM, NGTDM.
+- Imputasi, variance filtering, standardization, correlation filtering, feature selection, dan classifier berada dalam pipeline training.
+- Classifier utama pada README: Elastic-Net Logistic Regression, Linear SVM, dan Random Forest.
+
+4. RINGKASAN HASIL VALIDASI YANG DILAPORKAN REPOSITORY
+Kohort setelah QC: 494 pasien.
+- Lower grade: 98.
+- Grade 4: 396.
+- Validasi: repeated nested cross-validation, 5 folds × 10 pengulangan, tingkat pasien.
+
+AUC yang dilaporkan:
+- Elastic-Net Logistic Regression: 0.965 (95% CI 0.946–0.980).
+- Linear SVM: 0.970 (95% CI 0.952–0.983).
+- Random Forest: 0.977 (95% CI 0.959–0.991).
+
+Catatan: confidence interval ketiga model saling tumpang tindih; repository tidak menyimpulkan satu model sebagai pemenang yang definitif. Angka ini merupakan hasil validasi internal pada kohort, bukan jaminan performa untuk pasien individual.
+
+5. LIMITASI YANG WAJIB DITAMPILKAN
+- Model hanya mengklasifikasikan lower grade (Grade 2–3) versus Grade 4, bukan Grade 2/3/4 secara terpisah.
+- Data berasal dari satu pusat dan protokol MRI yang terbatas; validasi eksternal belum dilaporkan.
+- Salinan dataset yang digunakan berupa image slices 2D 8-bit berukuran 240 × 240 dengan 155 irisan per volume.
+- Pipeline repository menggunakan asumsi voxel spacing 1 mm isotropik yang belum terverifikasi.
+- Arti label mask 1/2/4 belum dikonfirmasi secara final pada README repository.
+- Kelas Grade 4 didominasi glioblastoma IDH-wildtype, sehingga model dapat terutama menangkap fenotipe tertentu, bukan seluruh keragaman grade secara umum.
+- Mask pada input berasal dari pengguna; website tidak boleh mengklaim DGR-MRI melakukan segmentasi otomatis.
+- Hasil bukan diagnosis dan tidak menggantikan histopatologi, pemeriksaan molekuler, maupun penilaian klinis.
+
+6. TRANSPARANSI VERSI MODEL
+Tampilkan:
+- Active model ID/version.
+- Tanggal training dan dataset version.
+- Preprocessing version.
+- Feature schema version.
+- Threshold/calibration version.
+- Tanggal berlaku dan status (Active / Retired / Testing).
+- Change log untuk pembaruan model.
+
+7. INTERAKSI DAN NAVIGASI
+- DocumentationLinks → membuka README/artikel/dokumentasi metodologi.
+- ModelVersionHistory → membuka detail versi.
+- Tombol kembali ke Dashboard.
+- Halaman ini bersifat read-only untuk dokter; perubahan versi/model hanya oleh administrator berwenang.
+
+8. STATUS IMPLEMENTASI
+Informasi target dan metodologi dapat diambil dari repository. Detail model final yang digunakan website baru boleh diisi setelah artefak deployment dibuat dan versi produksi dikunci. Jangan menyamakan hasil cross-validation repository dengan hasil validasi eksternal atau performa prospektif.

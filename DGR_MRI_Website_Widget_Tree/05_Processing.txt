@@ -1,0 +1,86 @@
+DGR-MRI WEBSITE — PAGE 05
+PROCESSING / ANALYSIS STATUS
+
+1. TUJUAN HALAMAN
+Menampilkan status proses backend setelah radiolog mengonfirmasi data MRI dan mask. Halaman ini memberi transparansi tahapan pipeline, status, dan error tanpa mengizinkan pengguna mengubah parameter model secara tidak sengaja.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── ProcessingPage
+        ├── PageHeader
+        │   ├── CaseCodeLabel
+        │   └── OverallStatusBadge
+        ├── ProcessingSummaryCard
+        │   ├── SubmittedFilesList
+        │   ├── SubmittedAtTimestamp
+        │   ├── StartedAtTimestamp
+        │   └── ModelPipelineVersion
+        ├── PipelineTimeline
+        │   ├── Step1_FileIntegrityCheck
+        │   ├── Step2_VolumeImportAndSequenceMapping
+        │   ├── Step3_GeometryAndMaskValidation
+        │   ├── Step4_IntensityNormalization
+        │   ├── Step5_RadiomicsFeatureExtraction
+        │   ├── Step6_FeatureSchemaValidation
+        │   ├── Step7_ModelInference
+        │   ├── Step8_ThresholdAndCalibration
+        │   └── Step9_SaveResultAndAuditRecord
+        ├── CurrentStepDetail
+        │   ├── StepDescription
+        │   ├── StepStatus
+        │   ├── StartedAt
+        │   └── ErrorOrWarningMessage
+        ├── ProgressIndicator
+        ├── ProcessingLogPreview [technical summary; no secrets/PHI]
+        └── ProcessingActions
+            ├── RefreshStatusButton
+            ├── ReturnToDashboardButton
+            └── OpenResultButton [enabled when completed]
+
+3. TAHAP PIPELINE YANG DITAMPILKAN
+1. File integrity check: memastikan semua file utuh dan dapat dibaca.
+2. Volume import and sequence mapping: mengimpor tiga volume dan mengidentifikasi T1, T1c, T2.
+3. Geometry and mask validation: memastikan mask sejajar dan label mask valid.
+4. Intensity normalization: mengikuti preprocessing final yang sama dengan training; repository melakukan z-score per sekuens pada voxel dengan intensitas > 0.
+5. Radiomics feature extraction: ekstraksi fitur 3D menggunakan PyRadiomics. Repository menggunakan image type Original dan kelompok fitur shape, first-order, GLCM, GLRLM, GLSZM, GLDM, dan NGTDM.
+6. Feature schema validation: memastikan nama, urutan, jumlah, dan definisi fitur sama dengan model yang diekspor.
+7. Model inference: menjalankan satu model produksi yang sudah dikunci versinya.
+8. Threshold and calibration: menerapkan threshold dan calibration object yang sudah ditetapkan saat model deployment.
+9. Save result and audit record: menyimpan hasil, versi pipeline/model, waktu, dan pengguna.
+
+4. FITUR UTAMA
+- Status tiap tahap: Waiting, Running, Completed, Warning, Failed.
+- Progress bar bersifat informatif; jangan menampilkan persentase palsu jika backend tidak menyediakan progress aktual.
+- Ringkasan file dan versi model yang dipakai.
+- Pesan error yang dapat ditindaklanjuti.
+- Tombol membuka hasil hanya aktif setelah seluruh tahap selesai.
+- Bila proses gagal, pengguna dapat melihat alasan dan memilih untuk mengulang setelah koreksi.
+
+5. INTERAKSI DAN NAVIGASI
+- Halaman meminta status job dari backend secara berkala atau memakai mekanisme real-time yang sesuai.
+- RefreshStatusButton → mengambil status terbaru.
+- OpenResultButton → Page 06: Results.
+- ReturnToDashboardButton → Page 02: Dashboard; job yang sedang berjalan tetap diproses di backend.
+- Retry hanya boleh tersedia untuk kegagalan teknis yang aman diulang. Jangan otomatis mengulang bila input perlu diperbaiki.
+
+6. HAL YANG TIDAK BOLEH DILAKUKAN
+- Jangan melatih ulang model setiap kali dokter mengunggah satu kasus.
+- Jangan meminta dokter memilih classifier dari daftar model eksperimen.
+- Jangan menjalankan seluruh nested cross-validation sebagai bagian dari inference satu pasien.
+- Jangan menghitung ulang threshold dari data pasien yang sedang diprediksi.
+- Jangan menyembunyikan error QC atau feature mismatch dan tetap mengeluarkan hasil.
+
+7. PRASYARAT BACKEND
+Repository saat ini berisi pipeline training/evaluasi cross-validation dan hasil OOF, tetapi belum terlihat modul final inference yang memuat satu estimator terlatih beserta preprocessing dan threshold produksi. Sebelum halaman ini dapat menjalankan prediksi sesungguhnya, tim harus:
+- Melatih dan mengunci model final menggunakan data training yang ditetapkan.
+- Mengekspor seluruh pipeline preprocessing + classifier dalam satu artefak versi.
+- Menyimpan daftar fitur dan urutan kolom yang diwajibkan.
+- Menyimpan threshold dan calibration object yang telah divalidasi.
+- Membuat fungsi inference untuk satu volume kasus baru.
+- Menguji hasil inference terhadap pipeline training agar tidak ada perbedaan preprocessing.
+
+8. STATUS IMPLEMENTASI
+Halaman ini merupakan spesifikasi UI. Job queue, worker, pipeline inference produksi, pelaporan progress, dan penyimpanan hasil harus dikembangkan.

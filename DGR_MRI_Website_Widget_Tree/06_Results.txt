@@ -1,0 +1,104 @@
+DGR-MRI WEBSITE — PAGE 06
+RESULTS / MODEL PREDICTION
+
+1. TUJUAN HALAMAN
+Menampilkan output model untuk satu kasus yang telah lolos QC dan selesai diproses. Hasil harus menyampaikan target klasifikasi secara tepat, memperlihatkan input yang dianalisis, dan menegaskan bahwa output merupakan dukungan keputusan—bukan diagnosis definitif.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── ResultsPage
+        ├── ResultHeader
+        │   ├── CaseCodeLabel
+        │   ├── AnalysisDateTime
+        │   ├── ResultStatusBadge
+        │   └── ModelVersionLabel
+        ├── PredictionSummaryCard
+        │   ├── PredictionTitle
+        │   ├── PredictedClassLabel
+        │   │   ├── LowerGradeResult [WHO CNS Grade 2–3]
+        │   │   └── Grade4Result [WHO CNS Grade 4]
+        │   ├── ModelScorePanel [only if validated for display]
+        │   ├── AppliedThresholdLabel [if applicable]
+        │   └── OutputScopeNotice
+        ├── ImagingReviewPanel
+        │   ├── SequenceSelector [T1 / T1c / T2]
+        │   ├── SliceViewer
+        │   ├── SegmentationOverlayToggle
+        │   └── OverlayOpacityControl
+        ├── InputAndQCSummary
+        │   ├── SequenceCompleteness
+        │   ├── MaskLabelSummary
+        │   ├── GeometryQCStatus
+        │   └── QCReviewerAndTimestamp
+        ├── TechnicalResultPanel
+        │   ├── ModelNameAndVersion
+        │   ├── PreprocessingVersion
+        │   ├── FeaturePipelineVersion
+        │   ├── ThresholdVersion
+        │   └── InferenceTimestamp
+        ├── ClinicalReviewPanel
+        │   ├── RadiologistReviewStatus
+        │   ├── ReviewNotesInput
+        │   ├── MarkAsReviewedButton
+        │   └── NeedsFurtherReviewAction
+        ├── ClinicalDisclaimerPanel
+        │   ├── BinaryClassificationLimitation
+        │   ├── NotAStandaloneDiagnosisNotice
+        │   └── PathologyAndMolecularCorrelationNotice
+        └── ResultActions
+            ├── DownloadReportButton
+            ├── PrintReportButton
+            ├── OpenCaseDetailButton
+            └── BackToCaseHistoryButton
+
+3. OUTPUT YANG BOLEH DITAMPILKAN
+- Predicted class: Lower grade (WHO CNS Grade 2–3) atau Grade 4.
+- Kelas positif pada evaluasi repository adalah Grade 4.
+- Identitas model dan versi pipeline yang menghasilkan prediksi.
+- Threshold keputusan yang dipakai, bila model deployment menyimpannya.
+- Model score atau calibrated probability hanya boleh ditampilkan bila final calibration pipeline telah dikunci, diuji, dan disetujui untuk interpretasi tersebut.
+- Ringkasan input, QC, tanggal analisis, dan pengguna yang menjalankan analisis.
+
+4. BATASAN INTERPRETASI WAJIB
+- Repository secara eksplisit mendefinisikan tugas sebagai klasifikasi biner lower grade (WHO CNS Grade 2–3) versus Grade 4. Hasil tidak boleh ditampilkan sebagai penentuan Grade 2, Grade 3, dan Grade 4 secara terpisah.
+- Jangan menampilkan istilah “probabilitas diagnosis” atau “kepastian diagnosis” berdasarkan output classifier.
+- Bila score belum dikalibrasi untuk model final, tampilkan kelas hasil saja atau label “model score” dengan penjelasan yang disetujui; jangan menyebutnya probabilitas klinis.
+- Hasil tidak menggantikan pemeriksaan histopatologi, pemeriksaan molekuler, atau keputusan multidisiplin.
+- Model belum memiliki validasi eksternal yang dilaporkan pada README repository. Status ini harus terlihat di halaman Model Information dan laporan.
+- Mask merupakan input dari pengguna. Overlay mask bukan hasil segmentasi otomatis oleh DGR-MRI.
+
+5. VISUALISASI MRI
+- Pengguna dapat meninjau T1, T1c, dan T2.
+- Mask ditampilkan sebagai overlay yang berasal dari file unggahan radiolog.
+- Jangan menggunakan visual overlay untuk menyiratkan bahwa model telah mendeteksi atau mengsegmentasi tumor secara otomatis.
+- Tidak perlu menampilkan heatmap saliency/feature attribution sampai metode interpretabilitas tersebut benar-benar diimplementasikan dan divalidasi.
+
+6. REVIEW OLEH RADIOLOG
+- Status awal: Awaiting Review.
+- Radiolog dapat menambahkan catatan dan menandai sudah meninjau.
+- Review status tidak mengubah output model.
+- Koreksi data input harus membuat versi analisis baru, bukan mengedit hasil lama tanpa jejak.
+- Semua review dicatat dalam audit log.
+
+7. LAPORAN YANG DIUNDUH
+Laporan PDF dapat memuat:
+- Case code dan tanggal pemeriksaan.
+- Sekuens MRI dan mask yang digunakan.
+- Ringkasan QC.
+- Hasil klasifikasi biner.
+- Model/pipeline version dan threshold version.
+- Catatan radiolog.
+- Batasan model dan disclaimer.
+- Tanggal/waktu pembuatan laporan dan identitas profesional sesuai kebijakan fasilitas.
+
+8. INTERAKSI DAN NAVIGASI
+- DownloadReportButton → menghasilkan PDF laporan dari data hasil yang tersimpan.
+- MarkAsReviewedButton → menyimpan review status dan timestamp.
+- OpenCaseDetailButton → Page 08: Case Detail.
+- BackToCaseHistoryButton → Page 07: Case History.
+
+9. STATUS IMPLEMENTASI
+UI hasil dapat dirancang sekarang, tetapi output prediksi real-time membutuhkan model final yang diekspor, inference API, calibration/threshold yang terkunci, dan pengujian klinis/teknis. Nilai performa cross-validation pada README adalah performa tingkat kohort, bukan jaminan akurasi untuk pasien individual.

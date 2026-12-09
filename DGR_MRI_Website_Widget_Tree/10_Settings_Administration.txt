@@ -1,0 +1,105 @@
+DGR-MRI WEBSITE — PAGE 10
+SETTINGS & ADMINISTRATION
+
+1. TUJUAN HALAMAN
+Menyediakan pengaturan akun bagi dokter dan kontrol administrasi bagi pengguna dengan role Administrator. Pengelolaan user, versi model, audit aktivitas, dan retensi data harus dibatasi berdasarkan izin.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── SettingsAdministrationPage
+        ├── SettingsTabNavigation
+        │   ├── MyProfileTab
+        │   ├── SecurityTab
+        │   ├── UserManagementTab [administrator only]
+        │   ├── ModelManagementTab [administrator only]
+        │   ├── AuditLogTab [administrator/auditor only]
+        │   └── DataRetentionTab [administrator only]
+        ├── MyProfileTabContent
+        │   ├── DisplayNameInput
+        │   ├── ProfessionalRoleLabel
+        │   ├── OrganizationOrDepartmentInput
+        │   └── SaveProfileButton
+        ├── SecurityTabContent
+        │   ├── ChangePasswordForm
+        │   ├── ActiveSessionsList
+        │   ├── RevokeSessionAction
+        │   └── LogoutAllSessionsButton
+        ├── UserManagementTabContent
+        │   ├── UserTable
+        │   ├── InviteUserButton
+        │   ├── RoleSelector
+        │   ├── ActivateDeactivateUserAction
+        │   └── ResetAccessAction
+        ├── ModelManagementTabContent
+        │   ├── ActiveModelSummary
+        │   ├── ModelArtifactUpload [restricted]
+        │   ├── ModelVersionTable
+        │   ├── ActivateModelVersionAction
+        │   ├── RetireModelVersionAction
+        │   └── DeploymentValidationChecklist
+        ├── AuditLogTabContent
+        │   ├── AuditSearchAndFilter
+        │   ├── AuditEventTable
+        │   └── ExportAuditLogAction [restricted]
+        └── DataRetentionTabContent
+            ├── RetentionPolicySummary
+            ├── StorageUsageSummary
+            ├── ArchivePolicyControl
+            └── DeletionRequestWorkflow
+
+3. FITUR UNTUK SEMUA PENGGUNA
+- Mengubah informasi profil yang tidak sensitif.
+- Mengganti password.
+- Melihat sesi aktif dan melakukan logout dari sesi lain.
+- Logout.
+- Mengatur notifikasi pribadi jika fitur notifikasi disediakan.
+
+4. FITUR KHUSUS ADMINISTRATOR
+A. User management
+- Mengundang pengguna.
+- Menentukan role dan unit kerja.
+- Mengaktifkan/menonaktifkan akun.
+- Melakukan reset akses.
+- Menerapkan least-privilege access.
+
+B. Model management
+- Melihat versi model aktif dan versi terdahulu.
+- Mengunggah artefak deployment hanya untuk role khusus.
+- Melakukan validasi checklist sebelum aktivasi.
+- Mengaktifkan/menonaktifkan versi model.
+- Menyimpan model artifact, preprocessing, feature schema, threshold, calibration, dan dependency version sebagai satu paket versi.
+- Tidak menyediakan kontrol untuk mengubah threshold produksi secara bebas tanpa proses validasi dan persetujuan.
+
+C. Audit log
+Catat minimal:
+- Login/logout dan kegagalan autentikasi.
+- Pembuatan kasus.
+- Upload, penggantian, dan penghapusan file sesuai kebijakan.
+- Hasil QC dan keputusan radiolog.
+- Mulai/gagal/selesai proses inference.
+- Akses dan unduhan laporan.
+- Perubahan catatan/review.
+- Perubahan akun, role, dan versi model.
+
+D. Data retention
+- Kebijakan retensi ditentukan oleh institusi dan aturan yang berlaku.
+- Penghapusan permanen harus melalui izin dan audit.
+- Backup serta pemulihan data perlu dikelola secara terpisah.
+
+5. ROLE DAN PERMISSION YANG DISARANKAN
+- Radiologist/Doctor: membuat kasus, mengunggah file, memeriksa overlay/QC, membaca hasil, menambahkan catatan, mengunduh laporan untuk kasus yang diizinkan.
+- Administrator: mengelola user, konfigurasi sistem, versi model, dan retensi data.
+- Auditor (opsional): membaca audit log tanpa mengubah kasus atau model.
+- Role tidak boleh hanya dikontrol dari tampilan frontend; backend wajib memverifikasi permission untuk setiap API dan file.
+
+6. INTERAKSI DAN KEAMANAN
+- Perubahan role/model/retention memerlukan konfirmasi dan dapat memerlukan re-authentication.
+- Aktivasi model baru memerlukan checklist: integritas artefak, feature schema, preprocessing equivalence, threshold/calibration, smoke test, validation evidence, rollback version.
+- Semua aksi administratif tercatat, dengan timestamp dan user ID.
+- Jangan menyediakan tombol hard-delete langsung untuk data klinis tanpa workflow persetujuan.
+
+7. STATUS IMPLEMENTASI
+Autentikasi, role-based authorization, model registry, audit logging, session management, dan kebijakan retensi merupakan komponen aplikasi baru; belum tersedia di repository DGR-MRI.

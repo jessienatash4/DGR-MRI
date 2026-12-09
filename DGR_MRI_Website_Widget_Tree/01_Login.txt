@@ -1,0 +1,57 @@
+DGR-MRI WEBSITE — PAGE 01
+LOGIN / AUTHENTICATION
+
+1. TUJUAN HALAMAN
+Halaman autentikasi untuk memastikan hanya pengguna yang memiliki akun dan hak akses yang dapat membuka data pemeriksaan. Akun dokter/radiolog dibuat atau diundang oleh administrator; tidak tersedia registrasi publik.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AuthLayout
+    ├── BrandPanel
+    │   ├── AppLogo
+    │   ├── AppName: DGR-MRI
+    │   ├── AppDescription: MRI-based diffuse glioma grading support
+    │   └── DisclaimerText: Clinical decision-support / research-use status
+    └── LoginCard
+        ├── LoginHeader
+        │   ├── PageTitle: Sign in
+        │   └── SupportingText
+        ├── LoginForm
+        │   ├── EmailInput
+        │   ├── PasswordInput
+        │   │   └── ShowHidePasswordButton
+        │   ├── ForgotPasswordLink
+        │   └── SignInButton
+        ├── AuthenticationFeedback
+        │   ├── InvalidCredentialMessage
+        │   ├── AccountDisabledMessage
+        │   └── ServerErrorMessage
+        └── SecurityFooter
+            ├── PrivacyNoticeLink
+            └── VersionLabel
+
+3. FITUR UTAMA
+- Login menggunakan email/username dan password.
+- Tombol show/hide password.
+- Reset password melalui email yang terdaftar.
+- Pesan error yang jelas tanpa membocorkan apakah suatu email terdaftar.
+- Session timeout dan logout otomatis setelah periode tidak aktif.
+- Role-based access: Radiologist/Doctor dan Administrator.
+- Akun dibuat oleh administrator; tidak ada public sign-up.
+
+4. INTERAKSI DAN NAVIGASI
+- SignInButton → validasi kredensial → bila berhasil, arahkan ke Dashboard.
+- ForgotPasswordLink → halaman/alur reset password.
+- Pengguna yang dinonaktifkan tidak dapat masuk dan mendapat pesan kontak administrator.
+- Setelah login, menu dan tindakan ditampilkan sesuai role.
+
+5. VALIDASI DAN KEAMANAN
+- Email harus memiliki format valid.
+- Password wajib diisi; jangan menampilkan password dalam teks biasa secara default.
+- Batasi percobaan login dan gunakan proteksi terhadap brute-force.
+- Gunakan HTTPS, password hashing yang aman, session/token yang terlindungi, dan cookie HttpOnly/Secure bila berbasis web.
+- Jangan menyimpan password atau token di local storage.
+- Hindari menampilkan data pasien pada halaman login atau pesan error.
+
+6. STATUS IMPLEMENTASI
+Ini merupakan rancangan UI. Sistem autentikasi, manajemen sesi, reset password, dan role-based access harus dibuat di backend; belum disediakan oleh repository model DGR-MRI.
