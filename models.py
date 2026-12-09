@@ -44,6 +44,8 @@ def build_models(secondary=False):
         "age_sex": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="clin:age,sex_male"),
         "volume": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="clin:log_voxels"),
         "age_volume": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="clin:age,log_voxels"),
+        # ---- baseline "sederhana tapi kuat": hanya 3 proporsi label mask (enhancing/nekrosis/edema) ----
+        "lbl_only": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="lbl"),
         # ---- model utama ----
         "enet": dict(
             est=rad_pipeline(make_lr("elasticnet", 1.0, 0.5, class_weight="balanced", max_iter=5000, random_state=C.SEED)),
@@ -76,6 +78,8 @@ def get_features(df, rad_cols, spec):
     f = spec["features"]
     if f == "rad":
         cols = rad_cols
+    elif f == "lbl":
+        cols = [c for c in rad_cols if c.startswith("lbl__")]
     elif f == "rad+clin":
         cols = rad_cols + ["age", "sex_male"]
     else:

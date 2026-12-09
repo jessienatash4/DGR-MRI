@@ -23,12 +23,13 @@ from utils import make_lr, load_table
 warnings.filterwarnings("ignore")
 ap = argparse.ArgumentParser()
 ap.add_argument("--boot", type=int, default=C.N_BOOT)
+ap.add_argument("--min-n", type=int, default=20, help="ukuran minimum subgrup untuk dilaporkan")
 args = ap.parse_args()
 
 idx = pd.read_csv(C.RES / "index.csv", dtype={"volume_id": str, "patient_id": str})
 y = idx["y"].to_numpy(int)
 models = [p.stem[4:] for p in sorted(C.RES.glob("oof_*.npy"))]
-order = [m for m in ["dummy", "age_sex", "volume", "age_volume", "enet", "svm", "rf", "enet_plus_clin", "gnb", "knn"] if m in models]
+order = [m for m in ["dummy", "age_sex", "volume", "age_volume", "lbl_only", "enet", "svm", "rf", "enet_plus_clin", "gnb", "knn"] if m in models]
 OOF = {m: np.load(C.RES / f"oof_{m}.npy") for m in order}
 THR = {m: np.load(C.RES / f"thr_{m}.npy") for m in order}
 R = next(iter(OOF.values())).shape[0]
@@ -91,7 +92,7 @@ summ = pd.DataFrame(rows)
 
 # ---------- perbandingan berpasangan terhadap baseline ----------
 cmp_rows = []
-for base in [b for b in ["age_sex", "age_volume"] if b in order]:
+for base in [b for b in ["age_sex", "age_volume", "lbl_only"] if b in order]:
     for m in order:
         if m in ("dummy", base):
             continue
@@ -157,21 +158,40 @@ if (C.RES / "selected_enet.csv").exists():
     plt.figure(figsize=(7, 5)); plt.barh(top.feature[::-1], top.freq[::-1]); plt.xlabel("frekuensi terpilih antar fold")
     plt.tight_layout(); plt.savefig(C.RES / "feature_stability.png", dpi=130); plt.close()
 
-# ---------- analisis post hoc per tumor_type dan per IDH ----------
+# ---------- analisis post hoc per subgrup (hanya subgrup cukup besar) ----------
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (np.nan, np.nan)
+    ph = k / n
+    den = 1 + z**2 / n
+    c = (ph + z**2 / (2 * n)) / den
+    h = z * np.sqrt(ph * (1 - ph) / n + z**2 / (4 * n**2)) / den
+    return (c - h, c + h)
+
+
 if "enet" in order:
     pred = np.stack([(OOF["enet"][r] >= THR["enet"][r]).astype(int) for r in range(R)])
-    sub = []
-    for col in [c for c in ("tumor_type", "idh") if c in idx.columns]:
-        for val, g in idx.groupby(col):
+    idx2 = idx.copy()
+    if "idh" in idx2.columns:      # ringkas puluhan varian mutasi menjadi dua kelompok
+        idx2["idh_group"] = np.where(idx2.idh.astype(str).str.lower().str.contains("wild"), "wildtype", "mutan")
+    sub, skipped = [], []
+    for col in [c for c in ("tumor_type", "idh_group") if c in idx2.columns]:
+        for val, g in idx2.groupby(col):
             i = g.index.to_numpy()
-            correct = (pred[:, i] == y[i]).mean()
+            if len(i) < args.min_n:
+                skipped.append(f"{col}={val} (n={len(i)})")
+                continue
+            acc = float((pred[:, i] == y[i]).mean())
+            lo, hi = wilson(acc * len(i), len(i))
             sub.append(dict(by=col, value=val, n=len(i), grade_mix=dict(g.grade.value_counts().sort_index()),
-                            proporsi_benar=round(float(correct), 3)))
+                            proporsi_benar=round(acc, 3), ci95_lo=round(lo, 3), ci95_hi=round(hi, 3)))
     pd.DataFrame(sub).to_csv(C.RES / "subgroup_posthoc.csv", index=False)
-    print("\nKetepatan prediksi enet per subgrup (post hoc, BUKAN fitur):\n", pd.DataFrame(sub).to_string(index=False))
+    print(f"\nKetepatan prediksi enet per subgrup (post hoc, BUKAN fitur; hanya n >= {args.min_n}):\n", pd.DataFrame(sub).to_string(index=False))
+    if skipped:
+        print(f"Subgrup dilewati karena terlalu kecil (n < {args.min_n}): " + "; ".join(skipped))
+    print("Catatan: CI Wilson bersifat perkiraan (mengabaikan korelasi antar pengulangan).")
 
-
-# ---------- AUC pada subset sulit (apakah sinyal hanya usia/IDH/GBM?) ----------
+# ---------- AUC pada subset sulit, dengan CI bootstrap dan penanda sampel kecil ----------
 if "tumor_type" in idx.columns:
     tt = idx.tumor_type.astype(str)
     gbm = tt.str.contains("Glioblastoma")
@@ -182,14 +202,25 @@ if "tumor_type" in idx.columns:
         subsets["lowerIDHwt_vs_GBM"] = (low & wt) | (g4 & gbm)
         subsets["lowerIDHmut_vs_Grade4IDHmut"] = (low & ~wt) | (g4 & ~wt)
     rows2 = []
+    nb = min(args.boot, 500)
     for name, msk in subsets.items():
         msk = msk.to_numpy()
-        if y[msk].sum() < 5 or (1 - y[msk]).sum() < 5:
+        ii = np.where(msk)[0]
+        n_pos, n_neg = int(y[ii].sum()), int((1 - y[ii]).sum())
+        if n_pos < 5 or n_neg < 5:
             continue
-        r = dict(subset=name, n=int(msk.sum()), n_pos=int(y[msk].sum()))
+        r = dict(subset=name, n=len(ii), n_pos=n_pos, n_neg=n_neg,
+                 catatan="CI lebar: kelas kecil < 30" if min(n_pos, n_neg) < 30 else "")
         for m in [m for m in ("age_sex", "age_volume", "enet", "svm", "rf") if m in order]:
-            r[m] = float(np.mean([roc_auc_score(y[msk], OOF[m][k][msk]) for k in range(R)]))
+            r[m] = float(np.mean([roc_auc_score(y[ii], OOF[m][k][ii]) for k in range(R)]))
+            if m in ("enet", "svm", "rf"):
+                bs = []
+                for _ in range(nb):
+                    b = rng.choice(ii, len(ii), replace=True)
+                    if 0 < y[b].sum() < len(b):
+                        bs.append(np.mean([roc_auc_score(y[b], OOF[m][k][b]) for k in range(R)]))
+                r[f"{m}_lo"], r[f"{m}_hi"] = np.percentile(bs, [2.5, 97.5])
         rows2.append(r)
     if rows2:
         sa = pd.DataFrame(rows2); sa.round(3).to_csv(C.RES / "subset_auc.csv", index=False)
-        print("\nAUC pada subset sulit (OOF):\n", sa.round(3).to_string(index=False))
+        print("\nAUC pada subset sulit (OOF) dengan CI bootstrap 95%:\n", sa.round(3).to_string(index=False))
