@@ -1,0 +1,82 @@
+DGR-MRI WEBSITE — PAGE 07
+CASE HISTORY / CASE LIST
+
+1. TUJUAN HALAMAN
+Memungkinkan pengguna mencari, memfilter, dan membuka kembali kasus yang pernah dibuat. Daftar hanya menampilkan kasus yang boleh diakses sesuai role dan unit kerja.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── CaseHistoryPage
+        ├── PageHeader
+        │   ├── PageTitle: Case History
+        │   └── NewAnalysisButton
+        ├── SearchAndFilterPanel
+        │   ├── SearchByCaseCodeInput
+        │   ├── DateRangeFilter
+        │   ├── AnalysisStatusFilter
+        │   ├── ReviewStatusFilter
+        │   └── ModelVersionFilter
+        ├── CaseSummaryStrip
+        │   ├── TotalCasesCount
+        │   ├── CompletedCount
+        │   ├── InProgressCount
+        │   └── FailedOrQCRequiredCount
+        ├── CaseTable
+        │   ├── CaseCodeColumn
+        │   ├── StudyDateColumn
+        │   ├── UploadDateColumn
+        │   ├── AnalysisStatusColumn
+        │   ├── PredictionSummaryColumn [only completed cases]
+        │   ├── ReviewStatusColumn
+        │   ├── ModelVersionColumn
+        │   └── RowActionMenu
+        │       ├── OpenCaseAction
+        │       ├── OpenResultAction [completed only]
+        │       └── ArchiveAction [permission dependent]
+        ├── PaginationControls
+        ├── EmptyStatePanel
+        └── ExportListButton [admin/authorized role only]
+
+3. FITUR UTAMA
+- Cari kasus menggunakan case code.
+- Filter berdasarkan tanggal, status proses, status review, dan versi model.
+- Sorting berdasarkan tanggal unggah, tanggal pemeriksaan, atau status.
+- Pagination untuk daftar kasus yang panjang.
+- Membuka detail kasus dan hasil analisis.
+- Menampilkan ringkasan klasifikasi hanya untuk kasus yang sudah selesai.
+- Menyediakan archive, bukan hard delete, sesuai kebijakan retensi data.
+
+4. STATUS KASUS YANG DISARANKAN
+- Draft: data belum dikirim untuk QC.
+- Uploaded: berkas diterima.
+- QC Required: menunggu review input.
+- QC Failed: berkas/geometri/mask perlu diperbaiki.
+- Processing: inference sedang berjalan.
+- Completed: hasil tersedia.
+- Failed: proses teknis gagal.
+- Archived: kasus diarsipkan dan tidak muncul pada daftar aktif.
+
+5. STATUS REVIEW YANG DISARANKAN
+- Awaiting Review.
+- Reviewed.
+- Requires Follow-up.
+
+6. INTERAKSI DAN NAVIGASI
+- NewAnalysisButton → Page 03.
+- Klik baris atau OpenCaseAction → Page 08.
+- OpenResultAction → Page 06.
+- Filter berubah → tabel diperbarui berdasarkan query backend.
+- ArchiveAction → dialog konfirmasi, lalu status kasus berubah menjadi Archived; tindakan dicatat pada audit log.
+
+7. PRIVASI DAN HAK AKSES
+- Secara default tampilkan case code, bukan nama pasien.
+- Radiolog hanya dapat melihat kasus sesuai unit/izin akses.
+- Ekspor daftar kasus harus dibatasi untuk role tertentu dan dicatat.
+- Jangan mengirim data identitas atau MRI ke analytics pihak ketiga.
+- Akses terhadap file MRI dan mask harus menggunakan kontrol otorisasi terpisah dari akses daftar kasus.
+
+8. STATUS IMPLEMENTASI
+Membutuhkan case database, filter/pagination API, kontrol akses, object storage privat, dan audit log. Tidak disediakan langsung oleh repository model.

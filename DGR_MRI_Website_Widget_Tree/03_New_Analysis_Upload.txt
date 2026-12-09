@@ -1,0 +1,102 @@
+DGR-MRI WEBSITE — PAGE 03
+NEW ANALYSIS & MRI/MASK UPLOAD
+
+1. TUJUAN HALAMAN
+Dokter/radiolog membuat satu kasus pemeriksaan baru, mengisi metadata minimum, lalu mengunggah tiga sekuens MRI dan tumor segmentation mask sebagai input pipeline.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── NewAnalysisPage
+        ├── PageHeader
+        │   ├── PageTitle: New Analysis
+        │   └── BackToDashboardButton
+        ├── Stepper
+        │   ├── Step1_CaseInformation [active]
+        │   ├── Step2_MRISequences
+        │   └── Step3_SegmentationMask
+        ├── CaseInformationCard
+        │   ├── CaseCodeInput [required; pseudonymous]
+        │   ├── StudyDateInput
+        │   ├── AgeInput [optional; only if required by deployed model]
+        │   ├── SexSelector [optional; only if required by deployed model]
+        │   ├── ClinicalNotesInput [optional; no unnecessary identifiers]
+        │   └── DataUseConfirmationCheckbox
+        ├── MRIUploadCard
+        │   ├── T1UploadSlot
+        │   │   ├── FilePicker
+        │   │   ├── DragDropArea
+        │   │   └── SelectedFileSummary
+        │   ├── T1cUploadSlot
+        │   ├── T2UploadSlot
+        │   ├── SequenceFormatGuidance
+        │   └── UploadProgressIndicator
+        ├── SegmentationUploadCard
+        │   ├── TumorMaskUploadSlot
+        │   ├── MaskLabelSchemeNotice
+        │   └── SelectedMaskSummary
+        ├── UploadRequirementsPanel
+        │   ├── RequiredSequencesChecklist
+        │   ├── RequiredMaskChecklist
+        │   ├── SupportedFormatNotice
+        │   └── PrivacyAndDeidentificationNotice
+        └── FormActions
+            ├── SaveAsDraftButton
+            ├── CancelButton
+            └── ContinueToReviewButton
+
+3. FIELD DAN FILE YANG DIPERLUKAN
+A. Informasi kasus
+- Case code: kode unik/pseudonim, wajib.
+- Study date: tanggal pemeriksaan MRI.
+- Age dan sex: opsional untuk model radiomics-only. Hanya diwajibkan bila model final yang dikunci memang membutuhkan fitur klinis tersebut.
+- Catatan klinis: opsional dan tidak boleh menjadi pengganti data input model.
+- Jangan meminta nama lengkap, NIK, alamat, atau nomor rekam medis pada versi awal kecuali ada dasar operasional, persetujuan, serta perlindungan data yang memadai.
+
+B. Sekuens MRI wajib sesuai pipeline repository
+- T1.
+- T1c (T1-weighted post-contrast).
+- T2.
+- FLAIR tidak menjadi input pada versi model yang ada di repository.
+
+C. Tumor segmentation mask
+- Mask harus merepresentasikan volume yang sama dengan MRI.
+- Pipeline repository memakai nilai label mask 1, 2, dan 4 untuk menghitung fitur proporsi label (`lbl__frac_*`).
+- Nilai semantik label perlu diverifikasi terhadap protokol segmentasi yang digunakan. README repository sendiri menyebut arti label belum dikonfirmasi.
+- Mask biner 0/1 tidak boleh otomatis diterima sebagai ekuivalen mask 0/1/2/4 karena akan mengubah fitur yang masuk ke model.
+
+4. FORMAT FILE — KEPUTUSAN DESAIN YANG DIREKOMENDASIKAN
+- Target antarmuka upload awal: satu file volume NIfTI untuk tiap sekuens (`.nii` atau `.nii.gz`) dan satu file NIfTI labelmap untuk segmentation mask.
+- Format NIfTI adalah rekomendasi desain untuk pertukaran volume pada website, BUKAN format upload yang sudah didukung oleh kode repository saat ini.
+- Repository saat ini membangun volume dari image slices pada dataset Hugging Face dan menyimpannya sebagai `.npz`; belum terdapat parser upload NIfTI atau DICOM.
+- Upload DICOM langsung dapat disiapkan sebagai pengembangan lanjutan melalui modul DICOM ingestion/conversion. Jangan mengaktifkan pilihan DICOM sebelum converter dan validasi urutan sekuens diuji.
+- Bila input fasilitas masih berupa DICOM, file harus dikonversi menggunakan alur yang tervalidasi sebelum dikirim ke model.
+
+5. VALIDASI UPLOAD DI FRONTEND DAN BACKEND
+- Periksa ekstensi, MIME/type, ukuran, dan integritas file.
+- Periksa apakah semua file wajib telah dipilih.
+- Periksa apakah file dapat dibaca sebagai volume 3D.
+- Pastikan T1, T1c, T2, dan mask tidak tertukar.
+- Pastikan file bukan file kosong atau rusak.
+- Jangan hanya mengandalkan nama file untuk menentukan sekuens; minta konfirmasi pengguna dan periksa metadata bila tersedia.
+- Pemeriksaan kesesuaian dimensi, orientasi, origin, dan voxel spacing dilakukan lebih lengkap di Page 04.
+- File harus disimpan di storage privat, bukan folder publik.
+
+6. INTERAKSI DAN NAVIGASI
+- FilePicker/DragDropArea → memilih file.
+- SaveAsDraftButton → menyimpan metadata dan file sementara sebagai draft.
+- ContinueToReviewButton → hanya aktif bila metadata minimum dan seluruh file wajib telah diunggah; arahkan ke Page 04.
+- CancelButton → kembali ke Dashboard dengan konfirmasi bila ada perubahan belum tersimpan.
+- Penggantian file harus memperbarui ringkasan dan mengulang validasi.
+
+7. PESAN ERROR YANG DIPERLUKAN
+- Missing sequence: sebutkan sekuens yang belum diunggah.
+- Unsupported file type: tampilkan format target yang disepakati.
+- Corrupted file: minta file diekspor ulang.
+- Duplicate case code: minta pengguna membuka kasus yang sudah ada atau membuat kode berbeda.
+- Incompatible format: jelaskan bahwa format tersebut belum didukung, bukan menyatakan MRI tidak valid.
+
+8. STATUS IMPLEMENTASI DAN BATASAN
+Halaman ini dirancang untuk workflow upload. Adapter NIfTI/DICOM, konversi ke representasi volume yang konsisten dengan data training, validasi metadata, dan penyimpanan file belum ada di repository. File upload NIfTI tidak dapat langsung diproses oleh script yang sekarang tanpa pengembangan backend preprocessing.

@@ -1,0 +1,82 @@
+DGR-MRI WEBSITE — PAGE 02
+DASHBOARD
+
+1. TUJUAN HALAMAN
+Menjadi halaman utama setelah login. Dokter dapat memulai analisis baru, melihat status pemeriksaan, dan membuka kembali kasus yang pernah diunggah.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    │   ├── BrandLogo
+    │   ├── DashboardMenuItem [active]
+    │   ├── NewAnalysisMenuItem
+    │   ├── CaseHistoryMenuItem
+    │   ├── ModelInformationMenuItem
+    │   ├── SettingsMenuItem
+    │   └── AdminMenuItem [administrator only]
+    ├── TopBar
+    │   ├── Breadcrumb
+    │   ├── NotificationButton
+    │   └── UserProfileMenu
+    └── DashboardPage
+        ├── WelcomeSection
+        │   ├── GreetingText
+        │   ├── UserRoleLabel
+        │   └── NewAnalysisButton
+        ├── SummaryCardGrid
+        │   ├── TotalCasesCard
+        │   ├── ProcessingCasesCard
+        │   ├── CompletedCasesCard
+        │   └── NeedsAttentionCard
+        ├── QuickActionPanel
+        │   ├── StartNewAnalysisButton
+        │   └── OpenCaseHistoryButton
+        ├── RecentCasesSection
+        │   ├── SearchInput
+        │   ├── StatusFilter
+        │   ├── DateRangeFilter
+        │   └── RecentCasesTable
+        │       ├── CaseCodeColumn
+        │       ├── UploadDateColumn
+        │       ├── StatusColumn
+        │       ├── ModelVersionColumn
+        │       └── ActionColumn [Open]
+        └── SystemNoticePanel
+            ├── ModelAvailabilityNotice
+            ├── MaintenanceNotice
+            └── DataQualityNotice
+
+3. FITUR UTAMA
+- Ringkasan jumlah kasus berdasarkan status.
+- Tombol utama untuk membuat analisis baru.
+- Daftar kasus terbaru milik pengguna atau unit kerja yang diizinkan.
+- Pencarian berdasarkan kode kasus, bukan nama pasien secara default.
+- Filter status: Draft, Uploaded, QC Required, Processing, Completed, Failed, Archived.
+- Informasi versi model yang aktif dan status layanan.
+- Notifikasi untuk hasil yang menunggu review atau proses yang gagal.
+
+4. INTERAKSI DAN NAVIGASI
+- NewAnalysisButton → Page 03: New Analysis & Upload.
+- Baris kasus → Page 08: Case Detail.
+- CaseHistoryMenuItem → Page 07: Case History.
+- ModelInformationMenuItem → Page 09: Model Information.
+- UserProfileMenu → Page 10: Settings & Administration.
+- Kartu ringkasan dapat menjadi shortcut ke Case History dengan filter yang sesuai.
+
+5. DATA YANG DITAMPILKAN
+- Case code/pseudonymous identifier.
+- Tanggal dan waktu unggah.
+- Status pemrosesan.
+- Status review dokter.
+- Versi pipeline/model yang digunakan.
+- Jangan tampilkan identitas langsung pasien pada kartu dashboard kecuali benar-benar diperlukan dan diizinkan kebijakan fasilitas.
+
+6. CATATAN UX
+- Gunakan status badge dengan label teks, bukan warna saja.
+- Sediakan empty state ketika belum ada kasus.
+- Tampilkan waktu pembaruan terakhir.
+- Dashboard tidak boleh menampilkan prediksi sebagai diagnosis atau menggambarkan hasil yang belum selesai.
+
+7. STATUS IMPLEMENTASI
+Dashboard membutuhkan API kasus, database, autentikasi, dan status job. Semua itu merupakan komponen website baru, bukan bagian dari model training repository.

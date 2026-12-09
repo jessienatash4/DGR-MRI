@@ -1,0 +1,95 @@
+DGR-MRI WEBSITE — PAGE 04
+MRI & MASK REVIEW / QUALITY CONTROL
+
+1. TUJUAN HALAMAN
+Memberi kesempatan kepada radiolog untuk memeriksa apakah ketiga volume MRI dan segmentation mask dapat digunakan bersama sebelum pipeline dijalankan. Pemeriksaan visual dan metadata dilakukan sebelum prediksi; data yang tidak sesuai harus dihentikan, bukan dipaksakan masuk ke model.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── MRIReviewPage
+        ├── PageHeader
+        │   ├── CaseCodeLabel
+        │   ├── ReviewStatusBadge
+        │   └── BackToUploadButton
+        ├── ReviewStepper
+        ├── MRIViewerPanel
+        │   ├── SequenceSelector [T1 / T1c / T2]
+        │   ├── OrientationSelector [Axial / Coronal / Sagittal]
+        │   ├── SliceNavigationSlider
+        │   ├── ZoomControls
+        │   ├── PanControls
+        │   ├── WindowLevelControls [if supported by viewer]
+        │   └── MRIImageCanvas
+        ├── SegmentationOverlayPanel
+        │   ├── ShowHideMaskToggle
+        │   ├── MaskOpacitySlider
+        │   ├── LabelVisibilityControls
+        │   └── MRIWithMaskOverlayCanvas
+        ├── TechnicalMetadataPanel
+        │   ├── SequenceName
+        │   ├── VolumeDimensions
+        │   ├── VoxelSpacing
+        │   ├── OrientationAndAffineSummary
+        │   ├── OriginSummary
+        │   └── FileIntegrityStatus
+        ├── MaskQCPanel
+        │   ├── UniqueLabelValuesList
+        │   ├── LabelVoxelCountTable
+        │   ├── TotalTumorVoxelCount
+        │   ├── EmptyMaskWarning
+        │   └── MaskCoverageSummary
+        ├── QCChecklist
+        │   ├── AllSequencesReadable
+        │   ├── SequenceIdentityConfirmed
+        │   ├── SameVolumeGeometry
+        │   ├── MaskAlignedWithMRI
+        │   ├── ExpectedMaskLabelsPresent
+        │   └── NoCriticalQCError
+        └── ReviewActions
+            ├── ReplaceFileButton
+            ├── ReturnToUploadButton
+            ├── ConfirmQCButton
+            └── RejectAndAddReasonButton
+
+3. FITUR VISUALISASI
+- Menampilkan volume MRI dalam viewer dengan navigasi slice.
+- Memilih sekuens T1, T1c, atau T2.
+- Menampilkan segmentation mask sebagai overlay pada MRI.
+- Mengatur transparansi overlay dan visibilitas label.
+- Zoom, pan, serta memilih orientasi bila viewer mendukung rekonstruksi multiplanar.
+- Menampilkan metadata volume, termasuk dimensi, voxel spacing, origin, dan orientasi.
+
+4. VALIDASI TEKNIS WAJIB
+- Ketiga sekuens dapat dibaca sebagai volume 3D.
+- Mask dapat dibaca sebagai labelmap, bukan sekadar gambar preview.
+- Dimensi MRI dan mask sesuai.
+- Orientasi, affine, origin, dan voxel spacing antara MRI dan mask konsisten atau telah melalui transformasi tervalidasi.
+- T1, T1c, dan T2 benar-benar sekuens yang dimaksud.
+- Mask tidak kosong dan ukuran mask memenuhi batas minimal yang ditetapkan setelah divalidasi untuk deployment.
+- Nilai label mask diperiksa. Pipeline training memakai label 1, 2, dan 4, dan menghitung proporsi tiap label.
+- Nilai label yang tidak dikenal harus memunculkan warning/error sampai mapping label dikonfirmasi.
+
+5. CATATAN KRITIS TENTANG MASK DAN SPACING
+- Jangan mengubah mask 0/1 menjadi 0/1/2/4 secara otomatis. Mapping hanya boleh dilakukan bila protokol segmentasi dan kesesuaiannya dengan data training telah dikonfirmasi.
+- Jangan mengasumsikan label 1, 2, dan 4 memiliki arti anatomi tertentu tanpa validasi. Repository menyebut arti angka mask belum dikonfirmasi.
+- `config.py` pada repository menetapkan `SPACING = (1.0, 1.0, 1.0)` sebagai asumsi yang belum terverifikasi. Website tidak boleh diam-diam mengganti spacing dari header atau melakukan resampling yang mengubah fitur radiomics tanpa pipeline yang tervalidasi.
+- Bila geometri/spacing tidak cocok dengan spesifikasi model yang telah divalidasi, hentikan proses dan tampilkan alasan yang spesifik.
+
+6. INTERAKSI DAN STATUS
+- Pengguna memeriksa setiap sekuens dan overlay mask.
+- ConfirmQCButton → menyimpan hasil QC, identitas pengguna, timestamp, dan mengarahkan ke Page 05.
+- RejectAndAddReasonButton → kasus berstatus QC Failed/Needs Correction; minta alasan dan arahkan kembali untuk penggantian file.
+- ReplaceFileButton → kembali ke Page 03 dengan file yang perlu diganti.
+- Sistem wajib menyimpan hasil QC otomatis, termasuk versi aturan QC.
+
+7. ACCEPTANCE CRITERIA
+- Tidak ada tombol Continue/Run Analysis yang aktif ketika terjadi QC failure kritis.
+- Radiolog dapat melihat dengan jelas apakah mask tumpang tindih dengan area yang dimaksud pada MRI.
+- Setiap warning menjelaskan masalah dan langkah koreksi.
+- Semua keputusan QC tercatat pada audit log.
+
+8. STATUS IMPLEMENTASI
+Viewer NIfTI/DICOM, overlay 3D, pemeriksaan affine/spacing, serta QC interaktif adalah fitur website baru. Script QC repository saat ini bekerja pada volume dataset internal dan menghasilkan statistik/overlay untuk inspeksi; belum menyediakan UI review klinis untuk file upload.

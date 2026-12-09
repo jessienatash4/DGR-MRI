@@ -1,0 +1,90 @@
+DGR-MRI WEBSITE — PAGE 08
+CASE DETAIL
+
+1. TUJUAN HALAMAN
+Menjadi pusat informasi untuk satu kasus. Halaman menggabungkan metadata kasus, file input, riwayat QC, status analisis, hasil model, catatan radiolog, dan laporan.
+
+2. WIDGET TREE ANALOGY
+AppRoot
+└── AppShell
+    ├── SidebarNavigation
+    ├── TopBar
+    └── CaseDetailPage
+        ├── CaseHeader
+        │   ├── CaseCodeLabel
+        │   ├── StudyDateLabel
+        │   ├── OverallStatusBadge
+        │   ├── ReviewStatusBadge
+        │   └── CaseActionMenu
+        │       ├── ReopenOrCreateNewAnalysisVersion
+        │       ├── ArchiveCaseAction
+        │       └── DownloadCaseReportAction
+        ├── CaseTabNavigation
+        │   ├── OverviewTab
+        │   ├── MRIAndMaskTab
+        │   ├── QCReportTab
+        │   ├── PredictionTab
+        │   ├── RadiologistNotesTab
+        │   └── ActivityLogTab [permission dependent]
+        ├── OverviewTabContent
+        │   ├── CaseMetadataCard
+        │   ├── UploadedFilesSummary
+        │   ├── CurrentAnalysisStatus
+        │   └── TimelineCard
+        ├── MRIAndMaskTabContent
+        │   ├── SequenceFileList
+        │   ├── MRIViewer
+        │   └── SegmentationOverlayViewer
+        ├── QCReportTabContent
+        │   ├── QCChecklistResult
+        │   ├── GeometryMetadata
+        │   ├── MaskLabelSummary
+        │   └── QCReviewerInformation
+        ├── PredictionTabContent
+        │   ├── BinaryPredictionSummary
+        │   ├── ModelAndThresholdVersion
+        │   └── LinkToFullResultPage
+        ├── RadiologistNotesTabContent
+        │   ├── NotesHistory
+        │   ├── AddNoteInput
+        │   └── SaveNoteButton
+        └── ActivityLogTabContent
+            ├── UploadEvent
+            ├── QCEvent
+            ├── ProcessingEvent
+            ├── ResultEvent
+            ├── ReviewEvent
+            └── ArchiveEvent
+
+3. FITUR UTAMA
+- Ringkasan seluruh informasi satu kasus pada satu tempat.
+- Membuka kembali MRI dan mask yang diunggah.
+- Membuka hasil prediksi lengkap.
+- Melihat laporan QC dan siapa yang mengonfirmasi.
+- Menambahkan catatan radiolog tanpa mengubah prediksi model.
+- Melihat riwayat aktivitas berdasarkan waktu.
+- Mengunduh laporan kasus.
+- Membuat versi analisis baru bila input diperbaiki atau pipeline/model diperbarui.
+
+4. VERSIONING
+- File MRI/mask yang diubah setelah analisis harus membuat input revision baru.
+- Hasil lama tetap tersimpan dan tidak ditimpa.
+- Setiap hasil harus mereferensikan input revision, model version, preprocessing version, threshold/calibration version, dan waktu inference.
+- Perubahan model tidak boleh mengubah hasil lama secara otomatis.
+- Analisis ulang menghasilkan result record baru yang tertaut ke case code yang sama.
+
+5. INTERAKSI DAN NAVIGASI
+- LinkToFullResultPage → Page 06.
+- MRIAndMaskTab → viewer dan overlay.
+- AddNoteInput + SaveNoteButton → menyimpan catatan beserta user dan timestamp.
+- ReopenOrCreateNewAnalysisVersion → alur upload baru Page 03 dengan case code yang sama dan nomor revisi berbeda.
+- ArchiveCaseAction → dialog konfirmasi dan audit log.
+
+6. KONTROL AKSES
+- Hanya pengguna berwenang yang boleh membuka detail kasus.
+- ActivityLogTab dapat dibatasi untuk administrator/auditor.
+- Catatan dan review memiliki identitas pembuat dan timestamp.
+- Download report dan akses file dicatat.
+
+7. STATUS IMPLEMENTASI
+Halaman memerlukan struktur data kasus dan revisi, penyimpanan artefak, audit log, serta API untuk menggabungkan informasi dari beberapa tahap workflow.
