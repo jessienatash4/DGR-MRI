@@ -78,7 +78,7 @@ function renderSettingsTabContent(activeTab, isAdmin, isAdminOrAuditor) {
 
   if (activeTab === 'MyProfileTab') {
     return `
-      <section class="card" style="max-width:680px;" aria-label="MyProfileTabContent">
+      <section class="card" aria-label="MyProfileTabContent">
         <div class="card-header-row"><h2 style="margin:0;">My Profile</h2></div>
         <form id="profile-form">
           <div class="form-group">
@@ -361,7 +361,7 @@ function renderSettingsTabContent(activeTab, isAdmin, isAdminOrAuditor) {
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="archive-days-input">Archive Policy Control (hari)</label>
+            <label class="form-label" for="archive-days-input">Archive Policy Control (days)</label>
             <input id="archive-days-input" type="number" min="30" class="form-input" value="${rp.archiveAfterDays}" />
           </div>
           <button type="button" class="btn btn-primary" id="save-retention-btn">Update Retention Policy</button>
@@ -466,7 +466,7 @@ function bindSettingsEvents(root) {
             <input id="inv-email" type="email" class="form-input" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="inv-dept">Unit Kerja / Department</label>
+            <label class="form-label" for="inv-dept">Organization / Department</label>
             <input id="inv-dept" type="text" class="form-input" value="Neuroradiology Unit" />
           </div>
           <div class="form-group">
@@ -565,19 +565,19 @@ function bindSettingsEvents(root) {
   // Model Management
   root.querySelector('#register-artifact-btn')?.addEventListener('click', () => {
     const fileInput = root.querySelector('#model-artifact-file');
-    const fname = fileInput?.files?.[0]?.name || 'DGR-MRI-Artifact-v1.1.pkl';
+    const fname = fileInput?.files?.[0]?.name || 'dgr_mri.joblib';
     const newId = `DGR-MRI-v1.${state.modelVersions.length}`;
     state.modelVersions.unshift({
       id: newId,
       classifier: `Uploaded Package (${fname})`,
       trainingDate: '2026-12-11',
-      datasetVersion: 'HF-DGR-MRI-494 (240x240x155)',
-      preprocessingVersion: 'zscore-gt0-v1.0 / PyRadiomics-Original',
-      featureSchemaVersion: 'radiomics-3d-t1-t1c-t2-lblfrac-v1',
-      thresholdVersion: 'pending-validation',
+      datasetVersion: 'UCSF-PDGM-494 (G2–3: 98, G4: 396; 240x240x155)',
+      preprocessingVersion: 'zscore-gt0-bin32-v1.0 / PyRadiomics-Original',
+      featureSchemaVersion: 'radiomics-3d-296-t1-t1c-t2-lblfrac-v1',
+      thresholdVersion: 'pending-youden-recal-validation',
       effectiveDate: '-',
       status: 'Testing',
-      changeLog: `Paket diunggah (${fname}); menunggu DeploymentValidationChecklist.`,
+      changeLog: `Uploaded package (${fname}); awaiting DeploymentValidationChecklist.`,
       checklist: {
         artifact_integrity: true,
         feature_schema: false,

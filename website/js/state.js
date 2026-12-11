@@ -503,9 +503,9 @@ function finishPipeline(caseObj) {
   caseObj.result = {
     predictedClass: isGrade4 ? 'Grade 4' : 'Lower grade',
     predictedClassDetail: isGrade4 ? 'WHO CNS Grade 4' : 'WHO CNS Grade 2–3',
-    modelScore: isGrade4 ? 0.82 : 0.27,
+    modelScore: isGrade4 ? 0.92 : 0.19,
     scoreValidatedForDisplay: true,
-    appliedThreshold: `0.50 (${caseObj.thresholdVersion})`,
+    appliedThreshold: `0.74 (${caseObj.thresholdVersion})`,
     inferenceTimestamp: nowTimestamp(),
   };
   caseObj.pipeline.logs.push(`[${nowTimestamp()}] Inference finished: ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`);

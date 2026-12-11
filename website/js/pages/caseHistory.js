@@ -97,7 +97,7 @@ export function renderCaseHistoryPage(root) {
       <div class="grid-3" style="margin-bottom:14px; gap:14px;">
         <div>
           <label class="form-label" for="hist-search">Search by Case Code</label>
-          <input id="hist-search" type="text" class="form-input" value="${escapeHtml(f.search)}" placeholder="Masukkan case code..." />
+          <input id="hist-search" type="text" class="form-input" value="${escapeHtml(f.search)}" placeholder="Enter case code..." />
         </div>
         <div>
           <label class="form-label" for="hist-analysis-status">Analysis Status</label>
@@ -128,18 +128,18 @@ export function renderCaseHistoryPage(root) {
           </select>
         </div>
         <div>
-          <label class="form-label" for="hist-date-from">Study Date Dari</label>
+          <label class="form-label" for="hist-date-from">Study Date From</label>
           <input id="hist-date-from" type="date" class="form-input" value="${escapeHtml(f.dateFrom)}" />
         </div>
         <div>
-          <label class="form-label" for="hist-date-to">Study Date Sampai</label>
+          <label class="form-label" for="hist-date-to">Study Date To</label>
           <input id="hist-date-to" type="date" class="form-input" value="${escapeHtml(f.dateTo)}" />
         </div>
         <div>
           <label class="form-label" for="hist-sort">Sorting</label>
           <select id="hist-sort" class="form-select">
-            <option value="uploadDateDesc" ${f.sortBy === 'uploadDateDesc' ? 'selected' : ''}>Upload Date (Terbaru)</option>
-            <option value="studyDateDesc" ${f.sortBy === 'studyDateDesc' ? 'selected' : ''}>Study Date (Terbaru)</option>
+            <option value="uploadDateDesc" ${f.sortBy === 'uploadDateDesc' ? 'selected' : ''}>Upload Date (Newest)</option>
+            <option value="studyDateDesc" ${f.sortBy === 'studyDateDesc' ? 'selected' : ''}>Study Date (Newest)</option>
             <option value="statusAsc" ${f.sortBy === 'statusAsc' ? 'selected' : ''}>Analysis Status</option>
           </select>
         </div>
@@ -151,7 +151,7 @@ export function renderCaseHistoryPage(root) {
         paged.length === 0
           ? `
         <div class="alert" style="margin-bottom:0;" aria-label="EmptyStatePanel">
-          Tidak ada kasus yang cocok dengan kriteria pencarian dan filter.
+          No cases match the current search and filter criteria.
         </div>
       `
           : `

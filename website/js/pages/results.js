@@ -50,7 +50,7 @@ export function renderResultsPage(root) {
     <section class="card-veiling" aria-label="ResultHeader and PredictionSummaryCard">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:flex-start;">
         <div>
-          <div style="font-size:0.9rem; color:var(--fright-night); font-weight:600;">Predicted Class (Klasifikasi Biner)</div>
+          <div style="font-size:0.9rem; color:var(--fright-night); font-weight:600;">Predicted Class (Binary Classification)</div>
           <div style="font-family:var(--font-heading); font-size:1.85rem; font-weight:700; margin:6px 0;">
             ${escapeHtml(c.result.predictedClass)}
             <span style="font-size:1.1rem; font-weight:600;">(${escapeHtml(c.result.predictedClassDetail)})</span>
@@ -65,15 +65,15 @@ export function renderResultsPage(root) {
         </div>
 
         <div class="card" style="margin:0; padding:16px 20px; min-width:260px;">
-          <div style="font-weight:600; margin-bottom:6px;">Model Score Panel</div>
+          <div style="font-weight:600; margin-bottom:6px;">Calibrated Score Panel</div>
           ${
             c.result.scoreValidatedForDisplay
               ? `
             <div style="font-size:1.35rem; font-weight:700; font-family:var(--font-heading);">${c.result.modelScore.toFixed(2)}</div>
-            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Applied Threshold: ${escapeHtml(c.result.appliedThreshold)}</div>
-            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">Bukan probabilitas diagnosis atau kepastian diagnosis.</div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Youden Calibrated Threshold: ${escapeHtml(c.result.appliedThreshold)}</div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">Logistic-recalibrated OOF score (not standalone diagnostic certainty).</div>
           `
-              : `<div style="font-size:0.9rem;">Skor mentah tidak ditampilkan sebelum pipeline kalibrasi final disetujui.</div>`
+              : `<div style="font-size:0.9rem;">Raw score hidden until calibration pipeline is approved.</div>`
           }
         </div>
       </div>

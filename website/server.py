@@ -1,9 +1,21 @@
 import http.server
+import mimetypes
 import socketserver
 import os
 import sys
 
 PORT = int(os.environ.get("PORT", "8000"))
+
+# Ensure Windows serves ES modules and stylesheets with valid MIME types
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("application/javascript", ".mjs")
+mimetypes.add_type("text/css", ".css")
+
+
+class ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    request_queue_size = 64
+    daemon_threads = True
 
 
 class DGRMriHandler(http.server.SimpleHTTPRequestHandler):
@@ -25,8 +37,8 @@ class DGRMriHandler(http.server.SimpleHTTPRequestHandler):
 
 def main():
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    with socketserver.TCPServer(("127.0.0.1", PORT), DGRMriHandler) as httpd:
-        print(f"DGR-MRI web application running at http://127.0.0.1:{PORT}", flush=True)
+    with ReusableThreadingHTTPServer(("127.0.0.1", PORT), DGRMriHandler) as httpd:
+        print(f"DGR-MRI web application running at http://127.0.0.1:{PORT}/", flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

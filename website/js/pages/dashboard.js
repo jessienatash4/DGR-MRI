@@ -38,10 +38,10 @@ export function renderDashboardPage(root) {
     <section class="card" aria-label="WelcomeSection">
       <div class="page-header" style="margin-bottom:0;">
         <div>
-          <h1 class="page-title" style="margin-bottom:6px;">Selamat datang, ${escapeHtml(user.displayName)}</h1>
+          <h1 class="page-title" style="margin-bottom:6px;">Welcome, ${escapeHtml(user.displayName)}</h1>
           <div class="btn-row">
             <span class="badge badge-info">${escapeHtml(user.role)}</span>
-            <span style="font-size:0.9rem; color:var(--text-muted);">Pembaruan terakhir: ${escapeHtml(state.lastUpdated)}</span>
+            <span style="font-size:0.9rem; color:var(--text-muted);">Last updated: ${escapeHtml(state.lastUpdated)}</span>
           </div>
         </div>
         ${
@@ -85,10 +85,10 @@ export function renderDashboardPage(root) {
           </div>
         </div>
 
-        <div class="grid-3" style="margin-bottom:18px; gap:12px;">
+        <div class="dashboard-filter-grid">
           <div>
-            <label class="form-label" for="dash-search">Search Case Code</label>
-            <input id="dash-search" type="text" class="form-input" value="${escapeHtml(dashSearch)}" placeholder="Case code..." />
+            <label class="form-label" for="dash-search">Search by Case Code</label>
+            <input id="dash-search" type="text" class="form-input" value="${escapeHtml(dashSearch)}" placeholder="Enter case code..." />
           </div>
           <div>
             <label class="form-label" for="dash-status-filter">Status Filter</label>
@@ -99,15 +99,13 @@ export function renderDashboardPage(root) {
               ).join('')}
             </select>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div>
-              <label class="form-label" for="dash-date-from">Dari</label>
-              <input id="dash-date-from" type="date" class="form-input" value="${escapeHtml(dashDateFrom)}" />
-            </div>
-            <div>
-              <label class="form-label" for="dash-date-to">Sampai</label>
-              <input id="dash-date-to" type="date" class="form-input" value="${escapeHtml(dashDateTo)}" />
-            </div>
+          <div>
+            <label class="form-label" for="dash-date-from">Study Date From</label>
+            <input id="dash-date-from" type="date" class="form-input" value="${escapeHtml(dashDateFrom)}" />
+          </div>
+          <div>
+            <label class="form-label" for="dash-date-to">Study Date To</label>
+            <input id="dash-date-to" type="date" class="form-input" value="${escapeHtml(dashDateTo)}" />
           </div>
         </div>
 
@@ -115,7 +113,7 @@ export function renderDashboardPage(root) {
           filtered.length === 0
             ? `
           <div class="alert" style="margin-bottom:0;">
-            Belum ada kasus yang sesuai dengan filter saat ini.
+            No cases match the current filters.
           </div>
         `
             : `
@@ -174,16 +172,16 @@ export function renderDashboardPage(root) {
           </div>
 
           <div class="card" style="padding:16px; margin-bottom:14px;">
-            <div style="font-weight:600; margin-bottom:6px;">Maintenance Notice</div>
+            <div style="font-weight:600; margin-bottom:6px;">Clinical Notice</div>
             <div style="font-size:0.93rem; color:var(--text-muted);">
-              Hasil DGR-MRI adalah dukungan keputusan/hasil model, bukan diagnosis definitif dan tidak menggambarkan hasil yang belum selesai sebagai diagnosis.
+              DGR-MRI outputs are decision-support predictions only, not a definitive diagnosis, and incomplete runs must not be interpreted as clinical results.
             </div>
           </div>
 
           <div class="card" style="padding:16px; margin-bottom:0;">
             <div style="font-weight:600; margin-bottom:6px;">Data Quality Notice</div>
             <div style="font-size:0.93rem; color:var(--text-muted);">
-              Konfigurasi menggunakan sekuens T1, T1c, dan T2 (FLAIR tidak termasuk) serta label mask 1, 2, dan 4.
+              Pipeline requires T1, T1c, and T2 sequences (FLAIR excluded) and tumor segmentation mask labels 1, 2, and 4.
             </div>
           </div>
         </section>

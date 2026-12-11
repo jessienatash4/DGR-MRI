@@ -57,9 +57,9 @@ export function showConfirmationDialog({ title, message, confirmLabel = 'Confirm
           requireReauth
             ? `
           <div class="form-group">
-            <label class="form-label" for="reauth-confirm-input">Konfirmasi Password / Re-authentication</label>
-            <input id="reauth-confirm-input" type="password" class="form-input" placeholder="Masukkan password akun aktif" />
-            <span class="form-hint">Perubahan administratif memerlukan konfirmasi dan re-authentication.</span>
+            <label class="form-label" for="reauth-confirm-input">Confirm Password / Re-authentication</label>
+            <input id="reauth-confirm-input" type="password" class="form-input" placeholder="Enter active account password" />
+            <span class="form-hint">Administrative changes require password confirmation and re-authentication.</span>
           </div>
         `
             : ''
@@ -121,7 +121,7 @@ export function renderAppShell(breadcrumbItems, pageHtml) {
           <span class="app-logo-mark">DGR</span>
           <div>
             <div class="sidebar-brand-text">${escapeHtml(APP_META.appName)}</div>
-            <div style="font-size:0.78rem; color:var(--veiling-waterfalls); opacity:0.9;">${escapeHtml(APP_META.disclaimerText)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(APP_META.disclaimerText)}</div>
           </div>
         </div>
 

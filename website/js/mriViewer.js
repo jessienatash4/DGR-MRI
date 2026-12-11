@@ -1,6 +1,8 @@
 // Interactive 2D/3D Multi-Slice Brain MRI & Segmentation Mask Viewer
-// Renders T1, T1c, T2 across Axial, Coronal, and Sagittal orientations on dark background (#0D1838 / #000).
+// Renders real skull-stripped UCSF-PDGM MRI scans (T1, T1c, T2) + 3-compartment BraTS tumor masks (1, 2, 4).
 // Also supports reading basic NIfTI (.nii / .nii.gz) header dimensions and voxel spacing in browser.
+
+import { REAL_MRI_CASES } from './realMriData.js';
 
 export async function inspectNiftiFile(file) {
   const lower = file.name.toLowerCase();
@@ -72,6 +74,89 @@ function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
 }
 
+// Cache decoded 240x240 Uint8Arrays for each real UCSF-PDGM case
+const decodedCaseCache = {};
+const readyListeners = new Set();
+
+function ensureRealCaseDecoded(variantKey, onReady) {
+  const key = String(REAL_MRI_CASES[variantKey] ? variantKey : '1');
+  if (decodedCaseCache[key]?.ready) {
+    return decodedCaseCache[key];
+  }
+  if (onReady) readyListeners.add(onReady);
+  if (decodedCaseCache[key]?.loading) {
+    return null;
+  }
+  if (typeof Image === 'undefined' || typeof document === 'undefined') {
+    return null;
+  }
+
+  const entry = { loading: true, ready: false, sourceId: REAL_MRI_CASES[key].sourceId };
+  decodedCaseCache[key] = entry;
+
+  const fields = ['T1', 'T1c', 'T2', 'mask'];
+  let remaining = fields.length;
+
+  fields.forEach((field) => {
+    const im = new Image();
+    im.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width = 240;
+      cv.height = 240;
+      const c = cv.getContext('2d');
+      c.drawImage(im, 0, 0, 240, 240);
+      const rgba = c.getImageData(0, 0, 240, 240).data;
+      const arr = new Uint8Array(240 * 240);
+      for (let i = 0; i < 240 * 240; i++) {
+        arr[i] = rgba[i * 4];
+      }
+      entry[field] = arr;
+      remaining -= 1;
+      if (remaining === 0) {
+        // Snap PNG mask values strictly to {0, 1, 2, 4} and compute tumor centroid
+        const m = entry.mask;
+        let sumX = 0;
+        let sumY = 0;
+        let cnt = 0;
+        for (let i = 0; i < m.length; i++) {
+          const v = m[i];
+          const snapped = v === 0 ? 0 : v === 1 ? 1 : v <= 3 ? 2 : 4;
+          m[i] = snapped;
+          if (snapped > 0) {
+            sumX += i % 240;
+            sumY += Math.floor(i / 240);
+            cnt += 1;
+          }
+        }
+        entry.tumorCx = cnt > 0 ? sumX / cnt : 150;
+        entry.tumorCy = cnt > 0 ? sumY / cnt : 105;
+        entry.loading = false;
+        entry.ready = true;
+        const callbacks = Array.from(readyListeners);
+        readyListeners.clear();
+        callbacks.forEach((fn) => fn());
+      }
+    };
+    im.src = REAL_MRI_CASES[key][field];
+  });
+
+  return null;
+}
+
+function sampleBilinear(arr, fx, fy) {
+  if (fx < 0 || fy < 0 || fx >= 239 || fy >= 239) return 0;
+  const x0 = Math.floor(fx);
+  const y0 = Math.floor(fy);
+  const dx = fx - x0;
+  const dy = fy - y0;
+  const i00 = y0 * 240 + x0;
+  const v00 = arr[i00];
+  const v10 = arr[i00 + 1];
+  const v01 = arr[i00 + 240];
+  const v11 = arr[i00 + 241];
+  return (v00 * (1 - dx) + v10 * dx) * (1 - dy) + (v01 * (1 - dx) + v11 * dx) * dy;
+}
+
 export function renderMRISliceToCanvas(canvas, options) {
   if (!canvas) return;
   const {
@@ -89,6 +174,7 @@ export function renderMRISliceToCanvas(canvas, options) {
     visibleLabels = { 1: true, 2: true, 4: true },
     seedVariant = 1,
     isBinaryMask = false,
+    onAsyncDecode = null,
   } = options;
 
   const size = 240;
@@ -96,7 +182,8 @@ export function renderMRISliceToCanvas(canvas, options) {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
 
-  // Offscreen image buffer
+  const realCase = ensureRealCaseDecoded(seedVariant, onAsyncDecode);
+
   const off = document.createElement('canvas');
   off.width = size;
   off.height = size;
@@ -104,125 +191,110 @@ export function renderMRISliceToCanvas(canvas, options) {
   const img = octx.createImageData(size, size);
   const data = img.data;
 
-  // Normalized slice position (-1 to +1 around brain center)
+  // Normalized slice offset (-1 .. +1 around center slice)
   const zNorm = (sliceIndex / Math.max(1, totalSlices - 1)) * 2 - 1;
-  const sliceCoverage = Math.sqrt(Math.max(0.05, 1 - zNorm * zNorm * 0.78));
+  const sliceScale = Math.sqrt(Math.max(0.18, 1 - zNorm * zNorm * 0.78));
+  const tumorZDist = Math.abs(zNorm);
+  const tumorScale = Math.max(0, 1 - tumorZDist * 1.65);
 
-  // Tumor center shifts slightly by seedVariant
-  const tCx = seedVariant === 2 ? -24 : seedVariant === 3 ? 18 : 26;
-  const tCy = seedVariant === 2 ? 12 : seedVariant === 3 ? 22 : -18;
-  const tCz = seedVariant === 2 ? -0.1 : 0.08;
+  const contrastGain = 80 / Math.max(20, windowWidth);
+  const levelShift = (50 - windowLevel) * 2.1;
 
-  const contrastGain = 100 / Math.max(20, windowWidth);
-  const levelShift = (50 - windowLevel) * 2.2;
+  if (realCase && realCase.ready) {
+    const seqArr = realCase[sequence] || realCase.T1c;
+    const maskArr = realCase.mask;
+    const tCx = realCase.tumorCx;
+    const tCy = realCase.tumorCy;
 
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const idx = (y * size + x) * 4;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const idx = (y * size + x) * 4;
+        const dx = x - 120;
+        const dy = y - 120;
 
-      // Map screen coordinates depending on orientation
-      let bx = x - 120;
-      let by = y - 120;
-      let bz = zNorm;
+        let srcX = 120 + dx / sliceScale;
+        let srcY = 120 + dy / sliceScale;
+        let inSilhouette = true;
 
-      if (orientation === 'Coronal') {
-        bz = (y - 120) / 86;
-        by = zNorm * 82;
-      } else if (orientation === 'Sagittal') {
-        bz = (y - 120) / 86;
-        bx = zNorm * 72;
-      }
+        if (orientation === 'Coronal') {
+          // Map real brain parenchyma into Coronal frontal silhouette (wider superiorly + temporal lobes, flat inferior base)
+          const cy = dy + 6;
+          const temporalBoost = cy > 6 && cy < 48 ? 1.08 : 1.0;
+          const rx = 86 * sliceScale * temporalBoost;
+          const ry = (cy < 0 ? 78 : 64) * sliceScale;
+          const r2 = (dx * dx) / (rx * rx + 1) + (cy * cy) / (ry * ry + 1);
+          const stem = Math.abs(zNorm) < 0.32 && cy > 34 && cy < 84 && Math.abs(dx) < 15 * sliceScale;
+          inSilhouette = r2 <= 1.0 || stem;
+          srcX = 120 + (dx / ( sliceScale * temporalBoost )) * 0.88;
+          srcY = 120 + (cy / sliceScale) * 1.12;
+        } else if (orientation === 'Sagittal') {
+          // Map real brain parenchyma into Sagittal lateral profile (anterior-posterior cerebral lobe + posterior-inferior cerebellum)
+          const cy = dy + 10;
+          const rx = 92 * sliceScale;
+          const ry = (cy < 0 ? 74 : 56) * sliceScale;
+          const cerebrum = (dx * dx) / (rx * rx + 1) + (cy * cy) / (ry * ry + 1) <= 1.0;
+          const cereb = ((dx - 34 * sliceScale) ** 2) / ((30 * sliceScale) ** 2 + 1) + ((cy - 44 * sliceScale) ** 2) / ((22 * sliceScale) ** 2 + 1) <= 1.0;
+          const stem = Math.abs(zNorm) < 0.28 && cy > 24 && cy < 86 && dx > -8 * sliceScale && dx < 14 * sliceScale;
+          inSilhouette = cerebrum || cereb || stem;
+          // Rotate texture lookup 90° so cortical sulci follow sagittal A-P curvature
+          srcX = 120 + (cy / sliceScale) * 0.92;
+          srcY = 120 + (dx / sliceScale) * 0.95;
+        }
 
-      const rx = 78 * (orientation === 'Axial' ? sliceCoverage : Math.sqrt(Math.max(0.08, 1 - bz * bz * 0.72)));
-      const ry = 94 * (orientation === 'Axial' ? sliceCoverage : Math.sqrt(Math.max(0.08, 1 - bz * bz * 0.72)));
+        let intensity = 0;
+        let maskLabel = 0;
 
-      const ell = (bx * bx) / (rx * rx + 1) + (by * by) / (ry * ry + 1);
-      let intensity = 0;
+        if (inSilhouette && srcX >= 0 && srcX < 239 && srcY >= 0 && srcY < 239) {
+          intensity = sampleBilinear(seqArr, srcX, srcY);
 
-      if (ell <= 1.06) {
-        // Outer skull ring
-        if (ell > 0.94) {
-          intensity = sequence === 'T1' ? 145 : sequence === 'T1c' ? 155 : 70;
-        } else {
-          // Brain parenchyma + gyri texture
-          const gyri =
-            Math.sin(bx * 0.19 + bz * 3.1) * Math.cos(by * 0.18 - bz * 2.4) * 14 +
-            Math.sin((bx + by) * 0.11) * 8;
-          const isWhiteMatter = ell < 0.62;
-          let baseBrain = 95;
-          if (sequence === 'T1') {
-            baseBrain = isWhiteMatter ? 146 : 108;
-          } else if (sequence === 'T1c') {
-            baseBrain = isWhiteMatter ? 144 : 112;
-          } else if (sequence === 'T2') {
-            baseBrain = isWhiteMatter ? 84 : 134;
+          if (intensity > 6 && tumorScale > 0.05) {
+            // Sample real multi-compartment tumor mask, scaling 3D cross-section smoothly across Z slices
+            const mx = Math.round(tCx + (srcX - tCx) / tumorScale);
+            const my = Math.round(tCy + (srcY - tCy) / tumorScale);
+            if (mx >= 0 && mx < 240 && my >= 0 && my < 240) {
+              const rawLbl = maskArr[my * 240 + mx];
+              if (rawLbl !== 0) {
+                maskLabel = isBinaryMask ? 1 : rawLbl;
+              }
+            }
           }
-          intensity = baseBrain + gyri;
+        }
 
-          // Ventricles near center
-          const ventDist = ((Math.abs(bx) - 11) ** 2) / 90 + ((by + 6) ** 2) / 340 + (bz * bz) * 1.4;
-          if (ventDist < 1.0 && Math.abs(bx) > 2) {
-            intensity = sequence === 'T2' ? 228 : 28;
+        let gray = intensity <= 3 ? 0 : clamp((intensity - 128) * contrastGain + 128 + levelShift, 0, 255);
+        let rOut = gray;
+        let gOut = gray;
+        let bOut = gray;
+
+        if (showMask && maskLabel !== 0 && visibleLabels[maskLabel]) {
+          let mr = 0;
+          let mg = 0;
+          let mb = 0;
+          if (maskLabel === 1) {
+            // Label 1: Necrotic / Non-Enhancing Core -> Coral Red
+            mr = 255; mg = 82; mb = 82;
+          } else if (maskLabel === 2) {
+            // Label 2: Peritumoral Edema -> Lemon Yellow
+            mr = 241; mg = 255; mb = 98;
+          } else if (maskLabel === 4) {
+            // Label 4: GD-Enhancing Tumor -> Bright Orchid-Magenta (high contrast against blue UI & grayscale MRI)
+            mr = 232; mg = 121; mb = 249;
           }
+          const alpha = clamp(maskOpacity, 0, 1);
+          rOut = rOut * (1 - alpha) + mr * alpha;
+          gOut = gOut * (1 - alpha) + mg * alpha;
+          bOut = bOut * (1 - alpha) + mb * alpha;
         }
+
+        data[idx] = rOut;
+        data[idx + 1] = gOut;
+        data[idx + 2] = bOut;
+        data[idx + 3] = 255;
       }
-
-      // Tumor & Segmentation mask computation in 3D space
-      const dxT = bx - tCx;
-      const dyT = by - tCy;
-      const dzT = (bz - tCz) * 70;
-      const distTumor = Math.sqrt(dxT * dxT + dyT * dyT + dzT * dzT);
-
-      let maskLabel = 0;
-      if (ell < 0.92 && distTumor < 29) {
-        const wobble = Math.sin(bx * 0.25) * 2.4 + Math.cos(by * 0.25) * 2.4;
-        const r = distTumor + wobble;
-        if (r < 9.5) {
-          maskLabel = isBinaryMask ? 1 : 1; // Necrotic/core
-          intensity = sequence === 'T1' ? 68 : sequence === 'T1c' ? 76 : 195;
-        } else if (r < 17.5) {
-          maskLabel = isBinaryMask ? 1 : 4; // Enhancing rim
-          intensity = sequence === 'T1c' ? 236 : sequence === 'T1' ? 102 : 168;
-        } else if (r < 27.5) {
-          maskLabel = isBinaryMask ? 1 : 2; // Edema
-          intensity = sequence === 'T2' ? 214 : 88;
-        }
-      }
-
-      // Apply Window/Level
-      let gray = clamp((intensity - 128) * contrastGain + 128 + levelShift, 0, 255);
-      let rOut = gray;
-      let gOut = gray;
-      let bOut = gray;
-
-      // Apply Segmentation Mask Overlay
-      if (showMask && maskLabel !== 0 && visibleLabels[maskLabel]) {
-        let mr = 0;
-        let mg = 0;
-        let mb = 0;
-        if (maskLabel === 1) {
-          mr = 255; mg = 92; mb = 92;
-        } else if (maskLabel === 2) {
-          mr = 241; mg = 255; mb = 98; // Lemon Pie
-        } else if (maskLabel === 4) {
-          mr = 1; mg = 146; mb = 198; // Dynamic Blue
-        }
-        const alpha = clamp(maskOpacity, 0, 1);
-        rOut = rOut * (1 - alpha) + mr * alpha;
-        gOut = gOut * (1 - alpha) + mg * alpha;
-        bOut = bOut * (1 - alpha) + mb * alpha;
-      }
-
-      data[idx] = rOut;
-      data[idx + 1] = gOut;
-      data[idx + 2] = bOut;
-      data[idx + 3] = 255;
     }
   }
 
   octx.putImageData(img, 0, 0);
 
-  // Clear & draw transformed canvas
   ctx.fillStyle = '#000000';
   ctx.fillRect(0, 0, size, size);
   ctx.save();
@@ -231,10 +303,9 @@ export function renderMRISliceToCanvas(canvas, options) {
   ctx.drawImage(off, -size / 2, -size / 2);
   ctx.restore();
 
-  // Orientation & sequence overlay tags
   ctx.fillStyle = '#D4EAFF';
-  ctx.font = '600 11px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(`${sequence} · ${orientation}`, 10, 18);
+  ctx.font = '600 11px "Outfit", "Manrope", Arial, sans-serif';
+  ctx.fillText(`${sequence} · ${orientation} (UCSF-PDGM)`, 10, 18);
   ctx.fillText(`Slice ${sliceIndex + 1}/${totalSlices}`, 10, size - 10);
 }
 
@@ -357,16 +428,19 @@ export function createMRIViewerComponent(container, initialConfig = {}) {
             </button>
           </div>
           <div class="mri-viewer-group" aria-label="LabelVisibilityControls">
-            <button type="button" class="viewer-pill-btn ${viewerState.visibleLabels[1] ? 'active' : ''}" data-lbl="1">
-              <span class="label-legend-dot" style="background:#FF5C5C;"></span>Label 1
+            <button type="button" class="viewer-pill-btn ${viewerState.visibleLabels[1] ? 'active' : ''}" data-lbl="1" title="Label 1: Necrotic / Non-Enhancing Tumor Core">
+              <span class="label-legend-dot" style="background:#FF5252;"></span>Label 1 · Necrotic Core
             </button>
-            <button type="button" class="viewer-pill-btn ${viewerState.visibleLabels[2] ? 'active' : ''}" data-lbl="2">
-              <span class="label-legend-dot" style="background:#F1FF62;"></span>Label 2
+            <button type="button" class="viewer-pill-btn ${viewerState.visibleLabels[2] ? 'active' : ''}" data-lbl="2" title="Label 2: Peritumoral Edema / Invaded Tissue">
+              <span class="label-legend-dot" style="background:#F1FF62;"></span>Label 2 · Edema
             </button>
-            <button type="button" class="viewer-pill-btn ${viewerState.visibleLabels[4] ? 'active' : ''}" data-lbl="4">
-              <span class="label-legend-dot" style="background:#0192C6;"></span>Label 4
+            <button type="button" class="viewer-pill-btn ${viewerState.visibleLabels[4] ? 'active' : ''}" data-lbl="4" title="Label 4: Gadolinium Contrast-Enhancing Tumor">
+              <span class="label-legend-dot" style="background:#E879F9;"></span>Label 4 · Enhancing Rim
             </button>
           </div>
+        </div>
+        <div style="margin-top:10px; font-size:0.78rem; color:rgba(212,234,255,0.78); line-height:1.45;">
+          <strong>Multi-Compartment BraTS Mask (1 file, 3 sub-regions):</strong> Label 1 = central necrotic/non-enhancing core · Label 2 = surrounding T2 peritumoral edema · Label 4 = active T1c contrast-enhancing rim (Label 3 deprecated in BraTS ≥2017).
         </div>
       </div>
     `;
@@ -385,12 +459,14 @@ export function createMRIViewerComponent(container, initialConfig = {}) {
         ...viewerState,
         totalSlices,
         showMask: false,
+        onAsyncDecode: drawCanvases,
       });
     }
     if (overlayCanvas) {
       renderMRISliceToCanvas(overlayCanvas, {
         ...viewerState,
         totalSlices,
+        onAsyncDecode: drawCanvases,
       });
     }
   }
