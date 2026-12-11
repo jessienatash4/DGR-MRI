@@ -1,11 +1,11 @@
-"""Definisi pipeline, grid, dan satu fold nested-CV (dipakai 06 dan 08)."""
+"""Definisi pipeline, grid, dan satu fold nested-CV (dipakai 06, 08, 09, 11)."""
 import warnings
 import numpy as np
 from sklearn.base import clone
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.feature_selection import VarianceThreshold
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold, cross_val_predict
@@ -35,10 +35,19 @@ def clin_pipeline(clf):
     return Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler()), ("clf", clf)])
 
 
-def build_models(secondary=False):
+def tree_pipeline(clf):
+    """Model pohon: cukup imputasi; semua fitur dipakai (tanpa seleksi L1)."""
+    return Pipeline([("imp", SimpleImputer(strategy="median", keep_empty_features=True)), ("clf", clf)])
+
+
+def build_models():
     """Mengembalikan dict: nama -> {est, grid, features, track}.
-    features: 'rad' | 'rad+clin' | 'clin:<kolom,kolom>'"""
+    features: 'rad' | 'lbl' | 'clin:<kolom,kolom>'"""
     m = {
+        # ---- model akhir ----
+        "dgr_mri": dict(
+            est=tree_pipeline(ExtraTreesClassifier(n_estimators=300, class_weight="balanced", random_state=C.SEED)),
+            grid={"clf__max_features": ["sqrt", 0.2], "clf__min_samples_leaf": [1, 5]}, features="rad", track=True),
         # ---- baseline wajib ----
         "dummy": dict(est=clin_pipeline(DummyClassifier(strategy="prior")), grid={}, features="clin:age,sex_male"),
         "age_sex": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="clin:age,sex_male"),
@@ -46,11 +55,10 @@ def build_models(secondary=False):
         "age_volume": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="clin:age,log_voxels"),
         # ---- baseline "sederhana tapi kuat": hanya 3 proporsi label mask (enhancing/nekrosis/edema) ----
         "lbl_only": dict(est=clin_pipeline(make_lr("l2", 1.0, class_weight="balanced", max_iter=2000)), grid={}, features="lbl"),
-        # ---- model utama ----
+        # ---- pembanding: model umum ----
         "enet": dict(
             est=rad_pipeline(make_lr("elasticnet", 1.0, 0.5, class_weight="balanced", max_iter=5000, random_state=C.SEED)),
-            grid={"clf__C": [0.01, 0.1, 1.0], "clf__l1_ratio": [0.2, 0.5, 0.8]}, features="rad", track=True),
-        # ---- pembanding ----
+            grid={"clf__C": [0.01, 0.1, 1.0], "clf__l1_ratio": [0.2, 0.5, 0.8]}, features="rad"),
         "svm": dict(
             est=rad_pipeline(CalibratedClassifierCV(
                 LinearSVC(class_weight="balanced", max_iter=20000, dual="auto", random_state=C.SEED),
@@ -60,14 +68,9 @@ def build_models(secondary=False):
             est=rad_pipeline(RandomForestClassifier(
                 n_estimators=C.RF_TREES, class_weight="balanced_subsample", n_jobs=1, random_state=C.SEED)),
             grid={"clf__max_depth": [3, 5], "clf__min_samples_leaf": [5, 10]}, features="rad"),
-        # ---- radiomics + usia/jenis kelamin ----
-        "enet_plus_clin": dict(
-            est=rad_pipeline(make_lr("elasticnet", 1.0, 0.5, class_weight="balanced", max_iter=5000, random_state=C.SEED)),
-            grid={"clf__C": [0.01, 0.1, 1.0], "clf__l1_ratio": [0.2, 0.5, 0.8]}, features="rad+clin", track=True),
+        "gnb": dict(est=rad_pipeline(GaussianNB()), grid={}, features="rad"),
+        "knn": dict(est=rad_pipeline(KNeighborsClassifier()), grid={"clf__n_neighbors": [5, 11, 21]}, features="rad"),
     }
-    if secondary:
-        m["gnb"] = dict(est=rad_pipeline(GaussianNB()), grid={}, features="rad")
-        m["knn"] = dict(est=rad_pipeline(KNeighborsClassifier()), grid={"clf__n_neighbors": [5, 11, 21]}, features="rad")
     return m
 
 
@@ -80,8 +83,6 @@ def get_features(df, rad_cols, spec):
         cols = rad_cols
     elif f == "lbl":
         cols = [c for c in rad_cols if c.startswith("lbl__")]
-    elif f == "rad+clin":
-        cols = rad_cols + ["age", "sex_male"]
     else:
         cols = f.split(":")[1].split(",")
     return df[cols].to_numpy(float), cols
@@ -117,3 +118,8 @@ def _run_fold(spec, X, y, groups, tr, te, seed, names):
         n, c = selected_with_coefs(best, names)
         feats = list(zip(n, c if c is not None else [np.nan] * len(n)))
     return te, p, thr, feats, params
+
+
+def build_dgr_mri():
+    """Spesifikasi model akhir DGR-MRI (pipeline + grid hiperparameter untuk tuning di inner CV)."""
+    return build_models()[C.FINAL_MODEL]

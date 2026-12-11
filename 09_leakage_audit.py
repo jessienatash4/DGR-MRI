@@ -1,7 +1,7 @@
 """Audit untuk AUC tinggi (> 0,9). Menjawab: apa yang menggerakkan AUC, dan adakah tanda kebocoran?
 
  1. Duplikat / hampir-duplikat vektor fitur antar pasien (mis. follow-up yang lolos).
- 2. Ablasi kelompok fitur dengan model Elastic-Net (pipeline, split, dan tuning sama seperti 06):
+ 2. Ablasi kelompok fitur dengan model DGR-MRI (pipeline, split, dan tuning sama seperti 06):
     semua fitur | tanpa lbl__frac_* | hanya lbl__frac_* | hanya shape | hanya first-order | hanya tekstur |
     satu sekuens saja (T1 / T1c / T2, tanpa shape) | tanpa shape dan tanpa lbl.
 Cara membaca:
@@ -75,7 +75,7 @@ for s in C.SEQS:
     subsets[f"hanya_{s}"] = cols(lambda c, s=s: c.startswith(s + "__") and not is_shape(c))
 subsets = {k: v for k, v in subsets.items() if len(v) >= 3}
 
-spec = build_models()["enet"]
+spec = build_models()[C.FINAL_MODEL]
 spec["track"] = False
 splits = []
 for r in range(args.repeats):
@@ -98,4 +98,4 @@ for n in subsets:
     rows.append(dict(subset=n, n_fitur=len(subsets[n]), auc=np.mean(a), auc_sd=np.std(a)))
 out = pd.DataFrame(rows).sort_values("auc", ascending=False)
 out.round(4).to_csv(C.RES / "audit_ablation.csv", index=False)
-print("\nAblasi kelompok fitur (Elastic-Net, AUC rata-rata antar pengulangan):\n", out.round(3).to_string(index=False))
+print("\nAblasi kelompok fitur (DGR-MRI, AUC rata-rata antar pengulangan):\n", out.round(3).to_string(index=False))

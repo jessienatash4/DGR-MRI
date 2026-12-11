@@ -1,5 +1,5 @@
 """Permutation test: acak label, jalankan pipeline nested CV penuh, bandingkan AUC.
-  python 08_permutation_test.py --model enet --n-perm 200
+  python 08_permutation_test.py --n-perm 200
 Hasil: results/perm_<model>.npy dan p-value (p = (1 + #perm >= observed) / (1 + N)).
 Observed = rata-rata AUC dari 06_run_models.py; null memakai 1 pengulangan per permutasi (konservatif)."""
 import os
@@ -19,7 +19,7 @@ from utils import load_table
 
 warnings.filterwarnings("ignore")
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", default="enet")
+ap.add_argument("--model", default=C.FINAL_MODEL)
 ap.add_argument("--n-perm", type=int, default=C.N_PERM)
 ap.add_argument("--n-jobs", type=int, default=C.N_JOBS)
 args = ap.parse_args()
@@ -27,7 +27,7 @@ args = ap.parse_args()
 df, rad_cols = load_table()
 y = df["y"].to_numpy(int)
 groups = df["patient_id"].astype(str).to_numpy()
-spec = build_models(secondary=True)[args.model]
+spec = build_models()[args.model]
 X, fnames = get_features(df, rad_cols, spec)
 
 

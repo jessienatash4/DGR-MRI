@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("PDGM_DATA_DIR", ROOT / "data"))
 RES = Path(os.environ.get("PDGM_RESULTS_DIR", ROOT / "results"))
 VOL = DATA / "vol"
+MODEL_DIR = Path(os.environ.get("PDGM_MODEL_DIR", ROOT / "models"))
 QC = DATA / "qc"
 for _p in (DATA, RES, VOL, QC):
     _p.mkdir(parents=True, exist_ok=True)
@@ -48,3 +49,23 @@ RF_TREES = int(os.environ.get("PDGM_RF_TREES", 500))
 N_JOBS = -1
 N_BOOT = 1000                        # bootstrap untuk CI
 N_PERM = 200                         # permutasi untuk permutation test
+
+# --- Model akhir DGR-MRI ---
+# DGR-MRI = Extra Trees pada semua fitur radiomik + proporsi label mask.
+# CATATAN KEJUJURAN: dipilih SETELAH membandingkan beberapa kandidat pada kohort yang sama,
+# sehingga AUC-nya bisa sedikit optimistis. Tulis ini di laporan.
+FINAL_MODEL = "dgr_mri"
+LABELS = {
+    "dgr_mri": "DGR-MRI (Extra Trees)",
+    "rf": "Random Forest",
+    "svm": "SVM linear",
+    "enet": "Logistic Reg. Elastic-Net",
+    "knn": "K-Nearest Neighbors",
+    "gnb": "Naive Bayes",
+    "lbl_only": "Logistic Reg. 3 fitur mask",
+    "age_volume": "Usia + volume tumor",
+    "age_sex": "Usia + jenis kelamin",
+    "volume": "Volume tumor",
+    "dummy": "Tebak mayoritas",
+}
+ALL_MODELS = list(LABELS)            # semua dijalankan oleh 06

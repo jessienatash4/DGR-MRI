@@ -3,19 +3,17 @@
 Positif = Grade 4 (y=1). Sensitivitas = recall Grade 4; spesifisitas = recall lower grade.
 PR-AUC dihitung dengan lower grade sebagai kelas positif (kelas minoritas).
 Threshold untuk metrik biner berasal dari data latih tiap fold (Youden pada prediksi inner out-of-fold).
-Output: results/summary.csv, results/summary.md, results/*.png, results/feature_stability.csv, results/subgroup_posthoc.csv
+Output: results/summary.csv, tabel_perbandingan.csv/.md, comparison_dgr_vs_lain.csv, feature_importance.csv,
+        subgroup_posthoc.csv, subset_auc.csv. Gambar dibuat oleh 10_visualisasi.py.
 """
 import argparse
 import warnings
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import (roc_auc_score, average_precision_score, brier_score_loss, f1_score,
-                             confusion_matrix, roc_curve)
+                             confusion_matrix)
 
 import config as C
 from utils import make_lr, load_table
@@ -29,10 +27,14 @@ args = ap.parse_args()
 idx = pd.read_csv(C.RES / "index.csv", dtype={"volume_id": str, "patient_id": str})
 y = idx["y"].to_numpy(int)
 models = [p.stem[4:] for p in sorted(C.RES.glob("oof_*.npy"))]
-order = [m for m in ["dummy", "age_sex", "volume", "age_volume", "lbl_only", "enet", "svm", "rf", "enet_plus_clin", "gnb", "knn"] if m in models]
+order = [m for m in C.ALL_MODELS if m in models]
+if C.FINAL_MODEL not in order:
+    raise SystemExit("Hasil DGR-MRI belum ada. Jalankan 06_run_models.py dahulu.")
 OOF = {m: np.load(C.RES / f"oof_{m}.npy") for m in order}
 THR = {m: np.load(C.RES / f"thr_{m}.npy") for m in order}
-R = next(iter(OOF.values())).shape[0]
+R = OOF[C.FINAL_MODEL].shape[0]
+if any(p.shape != (R, len(y)) for p in OOF.values()):
+    raise SystemExit("Jumlah pengulangan/pasien antar model berbeda. Jalankan ulang 06 untuk semua model.")
 rng = np.random.default_rng(C.SEED)
 
 
@@ -81,7 +83,7 @@ for m in order:
             auc=roc_auc_score(y, p), pr_auc_lower=average_precision_score(1 - y, 1 - p),
             brier=brier_score_loss(y, p), cal_slope=sl, cal_intercept=ic,
             brier_recal=brier_score_loss(y, prc), cal_slope_recal=slr, cal_intercept_recal=icr,
-            sens_g4=sens, spec_lower=spec, bal_acc=(sens + spec) / 2,
+            accuracy=(cm[0, 0] + cm[1, 1]) / cm.sum(), sens_g4=sens, spec_lower=spec, bal_acc=(sens + spec) / 2,
             macro_f1=f1_score(y, pred, average="macro"),
             bal_acc_thr05=(c5[1, 1] / c5[1].sum() + c5[0, 0] / c5[0].sum()) / 2))
     s = pd.DataFrame(per).mean()
@@ -90,73 +92,50 @@ for m in order:
     cms[m] = cm_sum / R
 summ = pd.DataFrame(rows)
 
-# ---------- perbandingan berpasangan terhadap baseline ----------
+# ---------- perbandingan berpasangan: DGR-MRI vs setiap model lain ----------
 cmp_rows = []
-for base in [b for b in ["age_sex", "age_volume", "lbl_only"] if b in order]:
-    for m in order:
-        if m in ("dummy", base):
-            continue
-        d = BA[m] - BA[base]
-        cmp_rows.append(dict(model=m, baseline=base, delta_auc=float(np.mean(d)),
-                             ci_lo=float(np.percentile(d, 2.5)), ci_hi=float(np.percentile(d, 97.5)),
-                             frac_boot_le0=float(np.mean(d <= 0))))
-cmp = pd.DataFrame(cmp_rows)
+for m in order:
+    if m == C.FINAL_MODEL:
+        continue
+    d = BA[C.FINAL_MODEL] - BA[m]
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    cmp_rows.append(dict(model_pembanding=m, delta_auc=float(np.mean(d)), ci_lo=lo, ci_hi=hi,
+                         kesimpulan="DGR-MRI lebih baik" if lo > 0 else "pembanding lebih baik" if hi < 0 else "tidak berbeda bermakna"))
+cmp = pd.DataFrame(cmp_rows, columns=["model_pembanding", "delta_auc", "ci_lo", "ci_hi", "kesimpulan"])
 
 summ.round(4).to_csv(C.RES / "summary.csv", index=False)
-cmp.round(4).to_csv(C.RES / "comparison_vs_baseline.csv", index=False)
+cmp.round(4).to_csv(C.RES / "comparison_dgr_vs_lain.csv", index=False)
 
-
-def md_table(d):
-    d = d.round(3)
-    head = "| " + " | ".join(d.columns) + " |\n|" + "---|" * len(d.columns) + "\n"
-    return head + "\n".join("| " + " | ".join(str(v) for v in r) + " |" for r in d.values)
-
-
-with open(C.RES / "summary.md", "w") as f:
-    f.write(f"# Ringkasan hasil (n={len(y)}; lower grade={(y==0).sum()}, Grade 4={(y==1).sum()}; {R} pengulangan nested CV)\n\n")
-    f.write("Positif = Grade 4. AUC = rata-rata antar pengulangan; CI 95% = bootstrap tingkat pasien.\n\n")
-    f.write(md_table(summ) + "\n\n## Perbandingan dengan baseline (delta AUC, bootstrap berpasangan)\n\n" + md_table(cmp) + "\n\n## Confusion matrix rata-rata (baris=sebenarnya, kolom=prediksi; urutan lower, Grade 4)\n\n")
-    for m, cm in cms.items():
-        f.write(f"**{m}**: {np.round(cm,1).tolist()}\n\n")
-print(summ.round(3).to_string(index=False))
-print("\nPerbandingan vs baseline:\n", cmp.round(3).to_string(index=False))
-best = summ[summ.model.isin(["enet", "svm", "rf", "enet_plus_clin"])].auc.max() if len(summ) else 0
-if best > 0.9:
+# ---------- tabel perbandingan siap tempel ----------
+tab_rows = []
+for _, r in summ.sort_values("auc", ascending=False).iterrows():
+    c = cmp[cmp.model_pembanding == r.model]
+    tab_rows.append({
+        "Model": C.LABELS[r.model], "AUC": f"{r.auc:.3f}", "CI 95%": f"{r.auc_ci_lo:.3f}-{r.auc_ci_hi:.3f}",
+        "Akurasi": f"{r.accuracy:.3f}", "Sensitivitas G4": f"{r.sens_g4:.3f}", "Spesifisitas G2-3": f"{r.spec_lower:.3f}",
+        "Balanced acc.": f"{r.bal_acc:.3f}", "Macro F1": f"{r.macro_f1:.3f}",
+        "Selisih AUC DGR-MRI": "-" if c.empty else f"{c.delta_auc.iloc[0]:+.3f} ({c.kesimpulan.iloc[0]})"})
+tab = pd.DataFrame(tab_rows)
+tab.to_csv(C.RES / "tabel_perbandingan.csv", index=False)
+md = "| " + " | ".join(tab.columns) + " |\n|" + "---|" * len(tab.columns) + "\n"
+md += "\n".join("| " + " | ".join(r) + " |" for r in tab.values)
+(C.RES / "tabel_perbandingan.md").write_text(
+    f"n={len(y)} (Grade 2-3 = {(y==0).sum()}, Grade 4 = {(y==1).sum()}), nested CV {R} pengulangan\n\n{md}\n", encoding="utf-8")
+print(tab.to_string(index=False))
+if summ.loc[summ.model == C.FINAL_MODEL, "auc"].iloc[0] > 0.9:
     print("\n!!! AUC > 0,9 : jalankan 09_leakage_audit.py dan 08_permutation_test.py sebelum melaporkan. !!!")
 
-# ---------- plot ROC & kalibrasi ----------
-fig, ax = plt.subplots(1, 2, figsize=(12, 5))
-for m in order:
-    p = OOF[m].mean(axis=0)
-    fpr, tpr, _ = roc_curve(y, p)
-    ax[0].plot(fpr, tpr, label=f"{m} (AUC {summ.loc[summ.model==m,'auc'].iloc[0]:.2f})")
-ax[0].plot([0, 1], [0, 1], "k--", lw=0.8); ax[0].set_xlabel("1 - spesifisitas"); ax[0].set_ylabel("sensitivitas (Grade 4)")
-ax[0].set_title("ROC (prediksi out-of-fold, rata-rata pengulangan)"); ax[0].legend(fontsize=7)
-for m in [m for m in ("enet", "svm", "rf") if m in order]:
-    p = OOF[m].mean(axis=0)
-    q = pd.qcut(p, 10, duplicates="drop")
-    g = pd.DataFrame({"p": p, "y": y}).groupby(q, observed=True).mean()
-    ax[1].plot(g.p, g.y, "o-", label=m)
-ax[1].plot([0, 1], [0, 1], "k--", lw=0.8); ax[1].set_xlabel("probabilitas prediksi"); ax[1].set_ylabel("proporsi Grade 4 teramati")
-ax[1].set_title("Kalibrasi (desil)"); ax[1].legend()
-plt.tight_layout(); plt.savefig(C.RES / "roc_calibration.png", dpi=130); plt.close()
-
-# ---------- stabilitas fitur (model enet) ----------
+# ---------- feature importance DGR-MRI (rata-rata antar fold) ----------
 df, rad_cols = load_table()
-if (C.RES / "selected_enet.csv").exists():
-    sel = pd.read_csv(C.RES / "selected_enet.csv")
-    n_fold = sel[["repeat", "fold"]].drop_duplicates().shape[0]
-    fs = sel.groupby("feature").agg(freq=("coef", "size"), mean_coef=("coef", "mean")).reset_index()
-    fs["freq"] = fs["freq"] / n_fold
-    fs = fs.sort_values("freq", ascending=False)
-    top = fs.head(15).copy()
+sp = C.RES / f"selected_{C.FINAL_MODEL}.csv"
+if sp.exists():
+    sel = pd.read_csv(sp)
+    top = sel.groupby("feature").coef.mean().sort_values(ascending=False).head(20).rename("importance").reset_index()
     aligned = df.set_index("volume_id").loc[idx.volume_id]
     for col in ("age", "tumor_voxels"):
-        top[f"spearman_{col}"] = [spearmanr(aligned[f], aligned[col], nan_policy="omit")[0] if f in aligned else np.nan for f in top.feature]
-    top.round(3).to_csv(C.RES / "feature_stability.csv", index=False)
-    print("\nFitur paling stabil (enet):\n", top.round(2).to_string(index=False))
-    plt.figure(figsize=(7, 5)); plt.barh(top.feature[::-1], top.freq[::-1]); plt.xlabel("frekuensi terpilih antar fold")
-    plt.tight_layout(); plt.savefig(C.RES / "feature_stability.png", dpi=130); plt.close()
+        top[f"spearman_{col}"] = [spearmanr(aligned[f], aligned[col], nan_policy="omit")[0] for f in top.feature]
+    top.round(4).to_csv(C.RES / "feature_importance.csv", index=False)
+
 
 # ---------- analisis post hoc per subgrup (hanya subgrup cukup besar) ----------
 def wilson(k, n, z=1.96):
@@ -169,8 +148,8 @@ def wilson(k, n, z=1.96):
     return (c - h, c + h)
 
 
-if "enet" in order:
-    pred = np.stack([(OOF["enet"][r] >= THR["enet"][r]).astype(int) for r in range(R)])
+if C.FINAL_MODEL in order:
+    pred = np.stack([(OOF[C.FINAL_MODEL][r] >= THR[C.FINAL_MODEL][r]).astype(int) for r in range(R)])
     idx2 = idx.copy()
     if "idh" in idx2.columns:      # ringkas puluhan varian mutasi menjadi dua kelompok
         idx2["idh_group"] = np.where(idx2.idh.astype(str).str.lower().str.contains("wild"), "wildtype", "mutan")
@@ -183,10 +162,10 @@ if "enet" in order:
                 continue
             acc = float((pred[:, i] == y[i]).mean())
             lo, hi = wilson(acc * len(i), len(i))
-            sub.append(dict(by=col, value=val, n=len(i), grade_mix=dict(g.grade.value_counts().sort_index()),
+            sub.append(dict(by=col, value=val, n=len(i), grade_mix={int(k): int(v) for k, v in g.grade.value_counts().sort_index().items()},
                             proporsi_benar=round(acc, 3), ci95_lo=round(lo, 3), ci95_hi=round(hi, 3)))
     pd.DataFrame(sub).to_csv(C.RES / "subgroup_posthoc.csv", index=False)
-    print(f"\nKetepatan prediksi enet per subgrup (post hoc, BUKAN fitur; hanya n >= {args.min_n}):\n", pd.DataFrame(sub).to_string(index=False))
+    print(f"\nKetepatan prediksi DGR-MRI per subgrup (post hoc, BUKAN fitur; hanya n >= {args.min_n}):\n", pd.DataFrame(sub).to_string(index=False))
     if skipped:
         print(f"Subgrup dilewati karena terlalu kecil (n < {args.min_n}): " + "; ".join(skipped))
     print("Catatan: CI Wilson bersifat perkiraan (mengabaikan korelasi antar pengulangan).")
@@ -211,9 +190,9 @@ if "tumor_type" in idx.columns:
             continue
         r = dict(subset=name, n=len(ii), n_pos=n_pos, n_neg=n_neg,
                  catatan="CI lebar: kelas kecil < 30" if min(n_pos, n_neg) < 30 else "")
-        for m in [m for m in ("age_sex", "age_volume", "enet", "svm", "rf") if m in order]:
+        for m in [m for m in ("age_sex", "age_volume", "lbl_only", "dgr_mri", "svm", "rf") if m in order]:
             r[m] = float(np.mean([roc_auc_score(y[ii], OOF[m][k][ii]) for k in range(R)]))
-            if m in ("enet", "svm", "rf"):
+            if m in ("lbl_only", "dgr_mri", "svm", "rf"):
                 bs = []
                 for _ in range(nb):
                     b = rng.choice(ii, len(ii), replace=True)

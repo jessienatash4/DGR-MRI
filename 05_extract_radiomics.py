@@ -36,23 +36,28 @@ def zscore_brain(a):
     return (a - mu) / (sd if sd > 0 else 1.0)
 
 
+def features_from_arrays(vols, raw_mask, vid="kasus"):
+    """Hitung fitur untuk satu pasien dari array: vols = {"t1": ..., "t1c": ..., "t2": ...} (volume 3D),
+    raw_mask = mask berlabel. Fungsi yang sama dipakai saat pelatihan dan saat prediksi (12_predict.py)."""
+    mask = binarize_mask(raw_mask)
+    mk = sitk.GetImageFromArray(mask.astype("uint8")); mk.SetSpacing(C.SPACING)
+    row = {"volume_id": vid, "tumor_voxels": int(mask.sum())}
+    row.update(label_fractions(raw_mask))        # fitur proporsi label (lbl__frac_*)
+    for i, seq in enumerate(C.SEQS):
+        im = sitk.GetImageFromArray(zscore_brain(vols[seq])); im.SetSpacing(C.SPACING)
+        res = make_extractor(with_shape=(i == 0)).execute(im, mk)
+        for k, v in res.items():
+            if not k.startswith("diagnostics"):
+                row[f"{seq}__{k}"] = float(v)
+    return row
+
+
 def extract_one(vid):
     import logging
     logging.getLogger("radiomics").setLevel(logging.ERROR)
     try:
         z = np.load(C.VOL / f"{vid}.npz")
-        raw = z["tumor_mask"]
-        mask = binarize_mask(raw)
-        mk = sitk.GetImageFromArray(mask.astype("uint8")); mk.SetSpacing(C.SPACING)
-        row = {"volume_id": vid, "tumor_voxels": int(mask.sum())}
-        row.update(label_fractions(raw))        # fitur proporsi label (lbl__frac_*)
-        for i, seq in enumerate(C.SEQS):
-            im = sitk.GetImageFromArray(zscore_brain(z[seq])); im.SetSpacing(C.SPACING)
-            res = make_extractor(with_shape=(i == 0)).execute(im, mk)
-            for k, v in res.items():
-                if not k.startswith("diagnostics"):
-                    row[f"{seq}__{k}"] = float(v)
-        return row, None
+        return features_from_arrays({s: z[s] for s in C.SEQS}, z["tumor_mask"], vid), None
     except Exception as e:  # catat dan lanjut
         return None, {"volume_id": vid, "error": repr(e)}
 

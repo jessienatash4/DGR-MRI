@@ -1,11 +1,10 @@
-"""Langkah 8-10: baseline + model utama dengan nested, repeated StratifiedGroupKFold.
+"""Validasi DGR-MRI dan semua model pembanding dengan nested, repeated StratifiedGroupKFold.
+Semua model memakai pembagian data yang sama.
 
-Contoh:
-  python 06_run_models.py                       # semua model, 10 pengulangan
-  python 06_run_models.py --repeats 2           # uji cepat
-  python 06_run_models.py --models enet svm rf  # sebagian model
-  python 06_run_models.py --secondary           # tambah GaussianNB & KNN (pembanding sekunder)
-Output di results/: oof_<model>.npy, thr_<model>.npy, selected_<model>.csv, index.csv, params_<model>.csv
+  python 06_run_models.py                          # semua model, 10 pengulangan (bisa beberapa jam di 1 core)
+  python 06_run_models.py --repeats 2              # uji cepat
+  python 06_run_models.py --models dgr_mri rf      # sebagian model
+Output di results/: oof_<model>.npy, thr_<model>.npy, params_<model>.csv, selected_dgr_mri.csv, index.csv
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -26,7 +25,6 @@ warnings.filterwarnings("ignore")
 ap = argparse.ArgumentParser()
 ap.add_argument("--repeats", type=int, default=C.N_REPEATS)
 ap.add_argument("--models", nargs="*", default=None)
-ap.add_argument("--secondary", action="store_true")
 ap.add_argument("--n-jobs", type=int, default=C.N_JOBS)
 args = ap.parse_args()
 
@@ -37,8 +35,8 @@ print(f"Pasien: {len(df)} | lower grade: {(y==0).sum()} | Grade 4: {(y==1).sum()
 keep = [c for c in ["volume_id", "patient_id", "y", "grade", "tumor_type", "idh", "age", "sex_male", "tumor_voxels"] if c in df.columns]
 df[keep].to_csv(C.RES / "index.csv", index=False)
 
-specs = build_models(secondary=args.secondary or any(n in ('gnb', 'knn') for n in (args.models or [])))
-names = args.models or list(specs)
+specs = build_models()
+names = args.models or C.ALL_MODELS
 
 # split luar dibuat sekali, sama untuk SEMUA model (perbandingan adil)
 splits = []

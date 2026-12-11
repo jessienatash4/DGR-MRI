@@ -127,7 +127,7 @@ class L1Selector(BaseEstimator, TransformerMixin):
 
 
 def selected_with_coefs(pipe, names):
-    """Nama fitur yang lolos var/corr/sel + koefisien classifier (bila ada)."""
+    """Nama fitur yang lolos var/corr/sel + bobot classifier (koefisien atau feature importance, bila ada)."""
     names = np.asarray(names)
     for step in ("var", "corr", "sel"):
         if step in pipe.named_steps:
@@ -136,6 +136,8 @@ def selected_with_coefs(pipe, names):
     clf = pipe.named_steps.get("clf")
     if clf is not None and hasattr(clf, "coef_") and clf.coef_.shape[1] == len(names):
         coefs = clf.coef_[0]
+    if clf is not None and hasattr(clf, "feature_importances_"):
+        coefs = clf.feature_importances_
     return list(names), coefs
 
 

@@ -2,8 +2,11 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-demo/
 # volume 3D turunan: besar (beberapa GB)
 data/vol/
 *.npz
 *.zip
+# model akhir terikat versi scikit-learn; buat ulang dengan 11_train_final_model.py
+models/*.joblib
+results/
+data/
