@@ -1,0 +1,47 @@
+{
+  "nama": "DGR-MRI (Diffuse Glioma Radiomics for MRI-Based Grading)",
+  "algoritma": "Extra Trees",
+  "tugas": "Lower grade (WHO CNS 2-3) vs Grade 4, glioma difus dewasa, MRI praoperasi",
+  "dibuat": "2026-12-11T15:33:11",
+  "n_latih": 494,
+  "n_lower": 98,
+  "n_grade4": 396,
+  "hiperparameter": {
+    "clf__max_features": 0.2,
+    "clf__min_samples_leaf": 1.0
+  },
+  "ambang_probabilitas_terkalibrasi": 0.7361045674228275,
+  "kinerja_validasi_bersarang": {
+    "auc": 0.9793921356421356,
+    "sensitivitas_grade4": 0.9083333333333333,
+    "spesifisitas_lower": 0.939795918367347,
+    "pengulangan": 10
+  },
+  "praproses_wajib": {
+    "sekuens": [
+      "t1",
+      "t1c",
+      "t2"
+    ],
+    "spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "binCount": 32,
+    "normalisasi": "z-score pada voksel otak (image > 0) per sekuens",
+    "roi": "whole tumor (mask > 0)",
+    "fitur_tambahan": "lbl__frac_1/2/4 dari mask berlabel (konvensi BraTS, belum dikonfirmasi)"
+  },
+  "versi": {
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "numpy": "1.26.4"
+  },
+  "peringatan": [
+    "Algoritma dipilih setelah membandingkan beberapa kandidat; AUC bisa sedikit optimistis.",
+    "Bukan alat diagnosis; hanya untuk penelitian.",
+    "Dilatih pada satu pusat (3 tesla), tanpa validasi eksternal.",
+    "Fitur terkuat bergantung pada label mask; mask dari segmentasi lain dapat menggeser hasil."
+  ]
+}

@@ -1,6 +1,6 @@
 by,value,n,grade_mix,proporsi_benar,ci95_lo,ci95_hi
-tumor_type,"Astrocytoma, IDH-mutant",90,"{2: 35, 3: 27, 4: 28}",0.784,0.689,0.857
+tumor_type,"Astrocytoma, IDH-mutant",90,"{2: 35, 3: 27, 4: 28}",0.786,0.69,0.858
 tumor_type,"Astrocytoma, IDH-wildtype",23,"{2: 10, 3: 13}",0.943,0.772,0.988
-tumor_type,"Glioblastoma, IDH-wildtype",368,{4: 368},0.94,0.911,0.96
-idh_group,mutan,103,"{2: 46, 3: 29, 4: 28}",0.797,0.709,0.863
-idh_group,wildtype,391,"{2: 10, 3: 13, 4: 368}",0.94,0.912,0.96
+tumor_type,"Glioblastoma, IDH-wildtype",368,{4: 368},0.941,0.912,0.961
+idh_group,mutan,103,"{2: 46, 3: 29, 4: 28}",0.813,0.727,0.876
+idh_group,wildtype,391,"{2: 10, 3: 13, 4: 368}",0.941,0.914,0.961

@@ -1,0 +1,1 @@
+Model dgr_mri: AUC observed = 0.979 | AUC null: rata-rata 0.496, SD 0.038, rentang 0.396-0.610 | p < 0.0050 (batas resolusi 200 permutasi; tidak ada AUC acak >= observed)
