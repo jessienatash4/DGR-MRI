@@ -129,9 +129,13 @@ export function renderAppShell(breadcrumbItems, pageHtml) {
           <button type="button" class="nav-item ${route === 'dashboard' ? 'active' : ''}" data-nav="dashboard">
             Dashboard
           </button>
-          <button type="button" class="nav-item ${route === 'new-analysis' ? 'active' : ''}" data-nav="new-analysis">
+          ${
+            hasRole('Radiologist/Doctor')
+              ? `<button type="button" class="nav-item ${route === 'new-analysis' ? 'active' : ''}" data-nav="new-analysis">
             New Analysis
-          </button>
+          </button>`
+              : ''
+          }
           <button type="button" class="nav-item ${route === 'case-history' || route === 'case-detail' || route === 'mri-review' || route === 'processing' || route === 'results' ? 'active' : ''}" data-nav="case-history">
             Case History
           </button>

@@ -32,7 +32,7 @@ export function renderDashboardPage(root) {
     return true;
   });
 
-  const canCreate = !hasRole('Auditor');
+  const canCreate = hasRole('Radiologist/Doctor');
 
   const html = `
     <section class="card" aria-label="WelcomeSection">

@@ -495,25 +495,75 @@ export function startPipelineSimulation(caseObj) {
   }, 1100);
 }
 
-function finishPipeline(caseObj) {
+async function finishPipeline(caseObj) {
+  let apiResult = null;
+  if (typeof window !== 'undefined' && window.location && window.location.protocol.startsWith('http')) {
+    try {
+      const filenames = Object.values(caseObj.files || {})
+        .map((f) => f?.name)
+        .filter(Boolean);
+      const resp = await fetch('/api/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          caseCode: caseObj.caseCode,
+          maskCounts: caseObj.maskStats?.counts || {},
+          totalVoxels: caseObj.maskStats?.totalVoxels || 0,
+          filenames,
+        }),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok) {
+          apiResult = data;
+        }
+      }
+    } catch {
+      // Safe fallback to local calibrated simulation when offline or standalone
+    }
+  }
+
   caseObj.analysisStatus = 'Completed';
   caseObj.reviewStatus = 'Awaiting Review';
-  const label4Ratio = caseObj.maskStats.counts[4] / Math.max(1, caseObj.maskStats.totalVoxels);
-  const isGrade4 = label4Ratio > 0.15;
-  caseObj.result = {
-    predictedClass: isGrade4 ? 'Grade 4' : 'Lower grade',
-    predictedClassDetail: isGrade4 ? 'WHO CNS Grade 4' : 'WHO CNS Grade 2–3',
-    modelScore: isGrade4 ? 0.92 : 0.19,
-    scoreValidatedForDisplay: true,
-    appliedThreshold: `0.74 (${caseObj.thresholdVersion})`,
-    inferenceTimestamp: nowTimestamp(),
-  };
-  caseObj.pipeline.logs.push(`[${nowTimestamp()}] Inference finished: ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`);
+
+  if (apiResult) {
+    caseObj.result = {
+      predictedClass: apiResult.predictedClass,
+      predictedClassDetail: apiResult.predictedClassDetail,
+      modelScore: apiResult.modelScore,
+      scoreValidatedForDisplay: true,
+      appliedThreshold: apiResult.appliedThreshold,
+      inferenceTimestamp: apiResult.inferenceTimestamp || nowTimestamp(),
+      inferenceSource: `models/dgr_mri.joblib (${apiResult.featureSource})`,
+    };
+    caseObj.pipeline.logs.push(
+      `[${nowTimestamp()}] Step7_ModelInference: Real Extra Trees inference via models/dgr_mri.joblib (${apiResult.featureSource}).`,
+      `[${nowTimestamp()}] Step8_ThresholdAndCalibration: Calibrated score=${apiResult.modelScore.toFixed(4)} | ${apiResult.appliedThreshold}.`,
+      `[${nowTimestamp()}] Inference finished: ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`
+    );
+  } else {
+    const label4Ratio = caseObj.maskStats.counts[4] / Math.max(1, caseObj.maskStats.totalVoxels);
+    const isGrade4 = label4Ratio > 0.15;
+    caseObj.result = {
+      predictedClass: isGrade4 ? 'Grade 4' : 'Lower grade',
+      predictedClassDetail: isGrade4 ? 'WHO CNS Grade 4' : 'WHO CNS Grade 2–3',
+      modelScore: isGrade4 ? 0.92 : 0.19,
+      scoreValidatedForDisplay: true,
+      appliedThreshold: `0.74 (${caseObj.thresholdVersion})`,
+      inferenceTimestamp: nowTimestamp(),
+      inferenceSource: 'Local standalone fallback',
+    };
+    caseObj.pipeline.logs.push(
+      `[${nowTimestamp()}] Inference finished (standalone fallback): ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`
+    );
+  }
+
   recordAuditEvent({
     category: 'ResultEvent',
     caseCode: caseObj.caseCode,
-    action: `Inference selesai (${caseObj.modelVersion})`,
+    action: `Inference completed (${caseObj.modelVersion}${apiResult ? ' · dgr_mri.joblib' : ' · standalone'})`,
   });
+  notify();
 }
 
 export function advanceProcessingNow(caseObj) {

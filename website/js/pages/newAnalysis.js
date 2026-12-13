@@ -56,10 +56,10 @@ export function resetNewAnalysisForm() {
 }
 
 export function renderNewAnalysisPage(root) {
-  if (hasRole('Auditor')) {
+  if (!hasRole('Radiologist/Doctor')) {
     root.innerHTML = renderAppShell(
       [{ label: 'Dashboard', route: 'dashboard' }, { label: 'New Analysis' }],
-      `<div class="alert alert-warning">Role Auditor hanya memiliki izin membaca audit log dan tidak dapat membuat kasus baru.</div>`
+      `<div class="alert alert-warning">Hanya role Radiologist/Doctor yang dapat membuat kasus baru dan mengunggah citra MRI.</div>`
     );
     bindAppShellEvents(root);
     return;

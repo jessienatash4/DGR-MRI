@@ -51,7 +51,7 @@ export function renderCaseHistoryPage(root) {
   const startIdx = (f.page - 1) * f.pageSize;
   const paged = filtered.slice(startIdx, startIdx + f.pageSize);
 
-  const canCreate = !hasRole('Auditor');
+  const canCreate = hasRole('Radiologist/Doctor');
   const canArchive = hasRole('Administrator', 'Radiologist/Doctor');
   const canExport = hasRole('Administrator', 'Auditor');
 

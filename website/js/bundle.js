@@ -226,9 +226,13 @@ function renderAppShell(breadcrumbItems, pageHtml) {
           <button type="button" class="nav-item ${route === 'dashboard' ? 'active' : ''}" data-nav="dashboard">
             Dashboard
           </button>
-          <button type="button" class="nav-item ${route === 'new-analysis' ? 'active' : ''}" data-nav="new-analysis">
+          ${
+            hasRole('Radiologist/Doctor')
+              ? `<button type="button" class="nav-item ${route === 'new-analysis' ? 'active' : ''}" data-nav="new-analysis">
             New Analysis
-          </button>
+          </button>`
+              : ''
+          }
           <button type="button" class="nav-item ${route === 'case-history' || route === 'case-detail' || route === 'mri-review' || route === 'processing' || route === 'results' ? 'active' : ''}" data-nav="case-history">
             Case History
           </button>
@@ -2610,25 +2614,75 @@ function startPipelineSimulation(caseObj) {
   }, 1100);
 }
 
-function finishPipeline(caseObj) {
+async function finishPipeline(caseObj) {
+  let apiResult = null;
+  if (typeof window !== 'undefined' && window.location && window.location.protocol.startsWith('http')) {
+    try {
+      const filenames = Object.values(caseObj.files || {})
+        .map((f) => f?.name)
+        .filter(Boolean);
+      const resp = await fetch('/api/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          caseCode: caseObj.caseCode,
+          maskCounts: caseObj.maskStats?.counts || {},
+          totalVoxels: caseObj.maskStats?.totalVoxels || 0,
+          filenames,
+        }),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok) {
+          apiResult = data;
+        }
+      }
+    } catch {
+      // Safe fallback to local calibrated simulation when offline or standalone
+    }
+  }
+
   caseObj.analysisStatus = 'Completed';
   caseObj.reviewStatus = 'Awaiting Review';
-  const label4Ratio = caseObj.maskStats.counts[4] / Math.max(1, caseObj.maskStats.totalVoxels);
-  const isGrade4 = label4Ratio > 0.15;
-  caseObj.result = {
-    predictedClass: isGrade4 ? 'Grade 4' : 'Lower grade',
-    predictedClassDetail: isGrade4 ? 'WHO CNS Grade 4' : 'WHO CNS Grade 2–3',
-    modelScore: isGrade4 ? 0.92 : 0.19,
-    scoreValidatedForDisplay: true,
-    appliedThreshold: `0.74 (${caseObj.thresholdVersion})`,
-    inferenceTimestamp: nowTimestamp(),
-  };
-  caseObj.pipeline.logs.push(`[${nowTimestamp()}] Inference finished: ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`);
+
+  if (apiResult) {
+    caseObj.result = {
+      predictedClass: apiResult.predictedClass,
+      predictedClassDetail: apiResult.predictedClassDetail,
+      modelScore: apiResult.modelScore,
+      scoreValidatedForDisplay: true,
+      appliedThreshold: apiResult.appliedThreshold,
+      inferenceTimestamp: apiResult.inferenceTimestamp || nowTimestamp(),
+      inferenceSource: `models/dgr_mri.joblib (${apiResult.featureSource})`,
+    };
+    caseObj.pipeline.logs.push(
+      `[${nowTimestamp()}] Step7_ModelInference: Real Extra Trees inference via models/dgr_mri.joblib (${apiResult.featureSource}).`,
+      `[${nowTimestamp()}] Step8_ThresholdAndCalibration: Calibrated score=${apiResult.modelScore.toFixed(4)} | ${apiResult.appliedThreshold}.`,
+      `[${nowTimestamp()}] Inference finished: ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`
+    );
+  } else {
+    const label4Ratio = caseObj.maskStats.counts[4] / Math.max(1, caseObj.maskStats.totalVoxels);
+    const isGrade4 = label4Ratio > 0.15;
+    caseObj.result = {
+      predictedClass: isGrade4 ? 'Grade 4' : 'Lower grade',
+      predictedClassDetail: isGrade4 ? 'WHO CNS Grade 4' : 'WHO CNS Grade 2–3',
+      modelScore: isGrade4 ? 0.92 : 0.19,
+      scoreValidatedForDisplay: true,
+      appliedThreshold: `0.74 (${caseObj.thresholdVersion})`,
+      inferenceTimestamp: nowTimestamp(),
+      inferenceSource: 'Local standalone fallback',
+    };
+    caseObj.pipeline.logs.push(
+      `[${nowTimestamp()}] Inference finished (standalone fallback): ${caseObj.result.predictedClass} (${caseObj.result.predictedClassDetail}).`
+    );
+  }
+
   recordAuditEvent({
     category: 'ResultEvent',
     caseCode: caseObj.caseCode,
-    action: `Inference selesai (${caseObj.modelVersion})`,
+    action: `Inference completed (${caseObj.modelVersion}${apiResult ? ' · dgr_mri.joblib' : ' · standalone'})`,
   });
+  notify();
 }
 
 function advanceProcessingNow(caseObj) {
@@ -2687,7 +2741,7 @@ function renderCaseDetailPage(root) {
 
   const activeTab = state.caseDetailTab || 'OverviewTab';
   const isAdminOrAuditor = hasRole('Administrator', 'Auditor');
-  const isAuditor = hasRole('Auditor');
+  const isAuditor = !hasRole('Radiologist/Doctor');
   const revisions = state.cases.filter((item) => item.caseCode === c.caseCode).sort((a, b) => b.revision - a.revision);
 
   const html = `
@@ -3134,7 +3188,7 @@ function renderCaseHistoryPage(root) {
   const startIdx = (f.page - 1) * f.pageSize;
   const paged = filtered.slice(startIdx, startIdx + f.pageSize);
 
-  const canCreate = !hasRole('Auditor');
+  const canCreate = hasRole('Radiologist/Doctor');
   const canArchive = hasRole('Administrator', 'Radiologist/Doctor');
   const canExport = hasRole('Administrator', 'Auditor');
 
@@ -3500,7 +3554,7 @@ function renderDashboardPage(root) {
     return true;
   });
 
-  const canCreate = !hasRole('Auditor');
+  const canCreate = hasRole('Radiologist/Doctor');
 
   const html = `
     <section class="card" aria-label="WelcomeSection">
@@ -4641,7 +4695,8 @@ function renderMRIReviewPage(root) {
   c.qc.checklist.NoCriticalQCError = !hasCriticalQCError;
 
   const allChecklistChecked = Object.values(c.qc.checklist).every(Boolean);
-  const canConfirmQC = allChecklistChecked && !hasCriticalQCError && !hasRole('Auditor');
+  const canEditQC = hasRole('Radiologist/Doctor');
+  const canConfirmQC = allChecklistChecked && !hasCriticalQCError && canEditQC;
 
   const html = `
     <div class="page-header">
@@ -4788,10 +4843,10 @@ function renderMRIReviewPage(root) {
             <button type="button" class="btn btn-primary" id="confirm-qc-btn" ${canConfirmQC ? '' : 'disabled'}>
               Confirm QC &amp; Run Analysis
             </button>
-            <button type="button" class="btn btn-danger" id="reject-qc-btn" ${hasRole('Auditor') ? 'disabled' : ''}>
+            <button type="button" class="btn btn-danger" id="reject-qc-btn" ${!canEditQC ? 'disabled' : ''}>
               Reject &amp; Add Reason
             </button>
-            <button type="button" class="btn btn-outline" id="replace-file-btn" ${hasRole('Auditor') ? 'disabled' : ''}>
+            <button type="button" class="btn btn-outline" id="replace-file-btn" ${!canEditQC ? 'disabled' : ''}>
               Replace File / Return to Upload
             </button>
           </div>
@@ -4946,10 +5001,10 @@ function resetNewAnalysisForm() {
 }
 
 function renderNewAnalysisPage(root) {
-  if (hasRole('Auditor')) {
+  if (!hasRole('Radiologist/Doctor')) {
     root.innerHTML = renderAppShell(
       [{ label: 'Dashboard', route: 'dashboard' }, { label: 'New Analysis' }],
-      `<div class="alert alert-warning">Role Auditor hanya memiliki izin membaca audit log dan tidak dapat membuat kasus baru.</div>`
+      `<div class="alert alert-warning">Hanya role Radiologist/Doctor yang dapat membuat kasus baru dan mengunggah citra MRI.</div>`
     );
     bindAppShellEvents(root);
     return;
@@ -5613,7 +5668,7 @@ function renderResultsPage(root) {
   }
 
   const isGrade4 = c.result.predictedClass === 'Grade 4';
-  const isAuditor = hasRole('Auditor');
+  const isAuditor = !hasRole('Radiologist/Doctor');
 
   const html = `
     <div class="page-header no-print">
@@ -5909,7 +5964,7 @@ let auditCategoryFilter = 'All';
 
 function renderSettingsAdminPage(root) {
   const isAdmin = hasRole('Administrator');
-  const isAuditor = hasRole('Auditor');
+  const isAuditor = !hasRole('Radiologist/Doctor');
   const isAdminOrAuditor = isAdmin || isAuditor;
 
   let activeTab = state.settingsTab || 'MyProfileTab';

@@ -29,7 +29,7 @@ export function renderResultsPage(root) {
   }
 
   const isGrade4 = c.result.predictedClass === 'Grade 4';
-  const isAuditor = hasRole('Auditor');
+  const isAuditor = !hasRole('Radiologist/Doctor');
 
   const html = `
     <div class="page-header no-print">

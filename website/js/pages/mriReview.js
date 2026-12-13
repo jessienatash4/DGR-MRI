@@ -36,7 +36,8 @@ export function renderMRIReviewPage(root) {
   c.qc.checklist.NoCriticalQCError = !hasCriticalQCError;
 
   const allChecklistChecked = Object.values(c.qc.checklist).every(Boolean);
-  const canConfirmQC = allChecklistChecked && !hasCriticalQCError && !hasRole('Auditor');
+  const canEditQC = hasRole('Radiologist/Doctor');
+  const canConfirmQC = allChecklistChecked && !hasCriticalQCError && canEditQC;
 
   const html = `
     <div class="page-header">
@@ -183,10 +184,10 @@ export function renderMRIReviewPage(root) {
             <button type="button" class="btn btn-primary" id="confirm-qc-btn" ${canConfirmQC ? '' : 'disabled'}>
               Confirm QC &amp; Run Analysis
             </button>
-            <button type="button" class="btn btn-danger" id="reject-qc-btn" ${hasRole('Auditor') ? 'disabled' : ''}>
+            <button type="button" class="btn btn-danger" id="reject-qc-btn" ${!canEditQC ? 'disabled' : ''}>
               Reject &amp; Add Reason
             </button>
-            <button type="button" class="btn btn-outline" id="replace-file-btn" ${hasRole('Auditor') ? 'disabled' : ''}>
+            <button type="button" class="btn btn-outline" id="replace-file-btn" ${!canEditQC ? 'disabled' : ''}>
               Replace File / Return to Upload
             </button>
           </div>

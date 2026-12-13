@@ -29,7 +29,7 @@ export function renderCaseDetailPage(root) {
 
   const activeTab = state.caseDetailTab || 'OverviewTab';
   const isAdminOrAuditor = hasRole('Administrator', 'Auditor');
-  const isAuditor = hasRole('Auditor');
+  const isAuditor = !hasRole('Radiologist/Doctor');
   const revisions = state.cases.filter((item) => item.caseCode === c.caseCode).sort((a, b) => b.revision - a.revision);
 
   const html = `
