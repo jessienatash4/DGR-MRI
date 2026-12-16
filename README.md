@@ -2,7 +2,18 @@
 
 **Diffuse Glioma Radiomics for MRI-Based Grading**
 
-DGR-MRI is a patient-level radiomics and machine-learning pipeline for exploratory classification of adult diffuse glioma as **WHO CNS grade 2–3 (lower-grade)** or **grade 4** using preoperative 3-T MRI. The project uses conventional T1, T1c, and T2 sequences together with tumor-segmentation-mask features. It is intended for research and decision-support prototyping, not as a replacement for histopathological or molecular diagnosis.
+A patient-level radiomics and machine-learning pipeline for exploratory classification of adult diffuse glioma as **WHO CNS grade 2–3 (lower-grade)** or **grade 4** using preoperative 3-T MRI.
+
+DGR-MRI uses conventional T1, T1c, and T2 sequences together with tumor-segmentation-mask features. The project is intended for research and decision-support prototyping, not as a replacement for histopathological or molecular diagnosis.
+
+## Project Team
+
+| Role | Contributor |
+|---|---|
+| **Team Leader** | Jessie Natasha ([@jessienatash4](https://github.com/jessienatash4)) |
+| Team Member | [@mutiarabatuah14-svg](https://github.com/mutiarabatuah14-svg) |
+| Team Member | [@failaputrisutanpanduko-hub](https://github.com/failaputrisutanpanduko-hub) |
+| Team Member | [@mirnaazizah011](https://github.com/mirnaazizah011) |
 
 ## Background
 
@@ -28,6 +39,8 @@ The dataset itself is not bundled in this repository. The user must obtain the o
 
 ## Method
 
+The pipeline consists of the following stages:
+
 1. **Cohort construction:** match image identifiers to TCIA v5 clinical metadata; exclude follow-up scans and cases without the required data.
 2. **Volume reconstruction and QC:** rebuild 3D volumes (155 × 240 × 240 voxels), check mask labels and intensities, and retain masks with at least 1,000 tumor voxels and at least 90% of mask voxels inside the brain region.
 3. **Preprocessing:** normalize each MRI sequence per patient using brain voxels with intensity above zero. The pipeline assumes 1-mm isotropic spacing; this assumption has not been independently verified for every image.
@@ -35,7 +48,7 @@ The dataset itself is not bundled in this repository. The user must obtain the o
 5. **Modeling:** DGR-MRI uses Extra Trees with 300 trees, median imputation, and `class_weight="balanced"`; it does not apply scaling or feature selection. The tuned parameters are `max_features` (`sqrt` or `0.2`) and `min_samples_leaf` (`1` or `5`). Five comparison classifiers are Elastic-Net Logistic Regression, Linear SVM, Random Forest, Gaussian Naive Bayes, and K-Nearest Neighbors. Comparator preprocessing (including variance filtering, standardization, correlation filtering, and L1-based feature selection where applicable) is fitted within training folds. Five baselines include majority class, age plus sex, tumor volume, age plus tumor volume, and the three mask proportions.
 6. **Validation:** repeated nested stratified group 5-fold cross-validation with 10 repetitions. Folds are grouped by patient. Hyperparameters and Youden thresholds are selected using training data only. Bootstrap confidence intervals use 1,000 patient-level resamples; the label-permutation test uses 200 permutations.
 
-## Main results
+## Main Results
 
 The primary benchmark is reported in `results/tabel_perbandingan.md` and `results/tabel_perbandingan.csv`.
 
@@ -55,7 +68,7 @@ The primary benchmark is reported in `results/tabel_perbandingan.md` and `result
 
 At the training-derived Youden threshold, DGR-MRI achieved 91.5% accuracy, 90.8% sensitivity for grade 4, 94.0% specificity for lower-grade, and macro-F1 of 0.879. Its AUC was higher than Linear SVM, Elastic-Net, KNN, and Gaussian Naive Bayes, while the differences from Random Forest and the three-feature mask baseline were not statistically significant.
 
-### Feature ablation and reliability checks
+### Feature Ablation and Reliability Checks
 
 The current `results/audit_ablation.csv` contains a secondary three-repeat nested-CV ablation:
 
@@ -74,7 +87,7 @@ The current `results/audit_ablation.csv` contains a secondary three-repeat neste
 
 The ablation results show that both image radiomics and mask proportions contain predictive information. Removing mask proportions retained an AUC of 0.9707, while mask proportions alone achieved 0.9749. Among single-sequence feature subsets, T1c achieved the highest AUC (0.9656). The 3-repeat ablation is a secondary analysis and should not be compared as though it were the primary 10-repeat benchmark.
 
-### Calibration and subgroup analysis
+### Calibration and Subgroup Analysis
 
 In `results/summary.csv`, DGR-MRI has a raw Brier score of 0.0449, calibration slope of 1.5623, and intercept of −0.2358. After logistic recalibration, the Brier score is 0.0434, slope is 0.9645, and intercept is 0.0235. The full-cohort final-model metadata records a training-derived Youden threshold corresponding to calibrated probability 0.736; using a fixed 0.5 threshold reduced nested-CV balanced accuracy from 0.924 to 0.888.
 
@@ -107,7 +120,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Data setup
+## Data Setup
 
 1. Download the **TCIA UCSF-PDGM version-5 clinical metadata CSV** and save it as:
 
@@ -118,9 +131,9 @@ pip install -r requirements.txt
 2. The scripts load image slices and masks from the Hugging Face dataset `Harithi/UCSF_PDGM` using the `datasets` library.
 3. Keep downloaded images, reconstructed volumes, and patient-level feature tables in the local `data/` directory. Large data files are not intended to be committed to GitHub.
 
-## Run the pipeline
+## Running the Pipeline
 
-### From raw image data
+### From Raw Image Data
 
 Run the data-preparation and feature-extraction scripts in order:
 
@@ -141,7 +154,7 @@ python run_all.py
 
 `run_all.py` expects `data/patients.csv` and `data/radiomics.csv` to exist. It runs model training/evaluation and final-model steps; it does **not** rebuild the cohort, volumes, or radiomic features (steps 01–05).
 
-### From precomputed feature tables
+### From Precomputed Feature Tables
 
 Place compatible `patients.csv` and `radiomics.csv` files in `data/`, then run:
 
@@ -151,7 +164,7 @@ python run_all.py
 
 The feature table must contain the same 296 predictors and patient identifiers used by the training pipeline.
 
-### Optional reliability analyses
+### Optional Reliability Analyses
 
 ```bash
 python 08_permutation_test.py
@@ -170,7 +183,7 @@ python 12_predict.py --features data/radiomics.csv --id UCSF-PDGM-0004
 
 The script also contains an `.npz` input route, but that route has not been fully validated in the development environment. For a new clinical dataset, reproduce the exact volume reconstruction, normalization, spacing, mask-QC, and feature-extraction settings before attempting prediction. Do not use the output as a standalone clinical diagnosis.
 
-## Repository structure
+## Repository Structure
 
 ```text
 DGR-MRI/
@@ -194,7 +207,7 @@ DGR-MRI/
 └── website/                         # Local web prototype
 ```
 
-## Important limitations and interpretation
+## Important Limitations and Interpretation
 
 - This is a retrospective, single-center internal evaluation using UCSF-PDGM; external multi-center validation is required.
 - The task is binary classification (WHO grade 2–3 vs grade 4), not a complete WHO integrated diagnosis. MRI radiomics cannot replace tissue histopathology or molecular testing.
